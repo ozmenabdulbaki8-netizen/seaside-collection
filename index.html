@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seaside Collection</title>
+<meta name="claude:search" content="Seaside Collection is a villa rental website for Fethiye, Muğla in Turkish and English. Visitors browse villas, see a photo gallery, filter by area, guests and features, and send a booking request by WhatsApp. It looks like a warm modern Mediterranean travel brand site with a sea-blue, sand and orange palette. Also called a vacation villa rental site or holiday villa booking page.">
+<meta name="description" content="Fethiye Çalış Plajı'nda özel havuzlu villalar. Fotoğraflar, özellikler ve WhatsApp ile doğrudan rezervasyon talebi. Seaside Collection.">
+<meta property="og:title" content="Seaside Collection – Fethiye villa kiralama">
+<meta property="og:description" content="Denize beş dakika, özel havuz, sakin çevre. Villaları inceleyin ve WhatsApp'tan talep gönderin.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d3b44">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Seaside Collection","description":"Fethiye, Muğla'da villa kiralama. Villa rentals in Fethiye, Muğla.","address":{"@type":"PostalAddress","addressLocality":"Fethiye","addressRegion":"Muğla","addressCountry":"TR"},"telephone":"+905010518763","sameAs":["https://www.instagram.com/villa_mesken"],"priceRange":"16.000 TL+ / gece"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: sea-blue ink on warm sand paper, one orange accent taken from the villa's own balcony railings.
+   Layout idea: mobile = full-bleed video hero; desktop = text left, portrait video panel right. Single light theme by choice. */
+:root{
+  --ink:#0d3b44; --sea:#17808a; --mist:#e6f0ee; --sand:#f6eedf; --paper:#fffaf1;
+  --sun:#d4602a; --sun-deep:#b44c1d; --gold:#c99a3e; --line:#e4d8c4; --muted:#56696c; --white:#fff;
+  --f-display:'Cormorant',Georgia,'Times New Roman',serif; --f-body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:18px; --gut:clamp(16px,4vw,40px); --max:1180px;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img,video,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,50px)} h3{font-size:clamp(22px,3vw,28px)}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:600 12px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--sun-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;font:600 16px/1 var(--f-body);text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-sun{background:var(--sun);color:#fff}.btn-sun:hover{background:var(--sun-deep)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn-wa{background:#1f9d57;color:#fff}.btn-wa:hover{background:#18814a}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--mist);font:500 13px/1.4 var(--f-body);color:var(--ink)}
+.chip.demo{background:#fbe3d4;color:var(--sun-deep)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,250,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{font:600 26px/1 var(--f-display);text-decoration:none;letter-spacing:.01em;margin-right:auto}
+.brand b{color:var(--sun)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{padding:10px 12px;text-decoration:none;font-weight:500;border-radius:999px}
+.nav a:hover,.nav a[aria-current=page]{background:var(--mist)}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:8px 12px;font:600 13px/1 var(--f-body);cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:760px){.nav a.hide-m,.nav a.hide-s{display:none}.nav a{padding:8px 10px;font-size:15px;white-space:nowrap}.brand{font-size:21px;white-space:nowrap}.top .in{gap:8px}}
+/* hero */
+.hero{position:relative;background:linear-gradient(135deg,var(--mist),var(--sand));overflow:hidden}
+.hero .grid{display:grid;gap:32px;align-items:center;padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(110px,12vw,130px)}
+.hero-copy{position:relative;z-index:2;display:grid;gap:20px;max-width:620px}
+.hero h1{font-size:clamp(46px,8.4vw,96px);font-style:normal}
+.hero h1 em{font-style:italic;color:var(--sun)}
+.hero .sub{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:52ch}
+.hero-video{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:9/16;max-height:640px;justify-self:center;width:min(100%,360px);box-shadow:0 30px 60px -28px rgba(13,59,68,.55);background:var(--ink)}
+.hero-video video{width:100%;height:100%;object-fit:cover}
+.hero-video .cap{position:absolute;left:14px;bottom:14px;right:14px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media(max-width:899px){
+  .hero{background:var(--ink)}
+  .hero .grid{display:block;padding-top:0;padding-bottom:0}
+  .hero-video{position:absolute;inset:0;max-height:none;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .hero-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,68,.3),rgba(13,59,68,.38) 30%,rgba(13,59,68,.78) 62%,rgba(13,59,68,.92))}
+  .hero-video .cap{display:none}
+  .hero-copy{color:#fff;min-height:min(86svh,720px);align-content:end;padding:100px 0 170px}
+  .hero .sub{color:#eaf3f1}
+  .hero .eyebrow{color:#ffd9bf}
+}
+@media(min-width:900px){.hero .grid{grid-template-columns:1.15fr .85fr}}
+.search{position:relative;z-index:5;margin:-76px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 24px 50px -30px rgba(13,59,68,.5);display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.search{grid-template-columns:1.2fr 1fr 1fr .8fr auto;align-items:end;margin-top:-64px}}
+.hero-search-wrap{position:relative;z-index:6}
+.fld{display:grid;gap:6px;min-width:0}
+.fld label{font:600 12px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font:400 16px/1.3 var(--f-body);color:var(--ink)}
+.fld textarea{min-height:84px;resize:vertical}
+.search .btn{grid-column:1/-1}
+@media(min-width:900px){.search .btn{grid-column:auto}}
+.note{font-size:14px;color:var(--muted)}
+/* sections */
+.sec{padding:clamp(56px,9vw,104px) 0}
+.sec.alt{background:var(--sand)}
+.head{display:grid;gap:12px;margin-bottom:clamp(28px,5vw,48px);max-width:720px}
+.vals{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.val{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:10px;align-content:start}
+.val svg{width:34px;height:34px;color:var(--sun)}
+.val p{color:var(--muted);font-size:16px}
+.cards{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;text-decoration:none;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 22px 40px -26px rgba(13,59,68,.55);transform:translateY(-3px)}
+.card .ph{position:relative;aspect-ratio:4/3;background:var(--mist);overflow:hidden}
+.card .ph img,.card .ph svg{width:100%;height:100%;object-fit:cover}
+.card .ph .chip{position:absolute;left:12px;top:12px;background:rgba(255,250,241,.95)}
+.card .ph .chip.demo{background:#fbe3d4}
+.card .body{padding:18px 20px 22px;display:grid;gap:10px}
+.card h3{font-size:28px}
+.loc{color:var(--muted);font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.price{font-weight:600}.price small{font-weight:400;color:var(--muted)}
+.split{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px}}
+.mosaic{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(120px,22vw));border-radius:var(--r);overflow:hidden}
+.mosaic button{border:0;padding:0;margin:0;cursor:zoom-in;background:var(--mist);position:relative;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mosaic button:hover img{transform:scale(1.04)}
+.mosaic button:first-child{grid-column:span 2;grid-row:span 2}
+.mosaic .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,59,68,.55);color:#fff;font-weight:600}
+@media(min-width:900px){.mosaic{grid-template-rows:repeat(2,minmax(150px,17vw))}}
+@media(max-width:620px){.mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:260px 150px 150px}.mosaic button:first-child{grid-column:span 2;grid-row:span 1}}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s}
+.step{border-top:3px solid var(--sun);padding-top:16px;display:grid;gap:8px}
+.step b{font:600 34px/1 var(--f-display);color:var(--sun)}
+.step p{color:var(--muted)}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:28px;color:var(--muted);background:var(--paper)}
+.cta{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;gap:18px;justify-items:start}
+.cta p{color:#cfe3e0;max-width:56ch}
+/* listing */
+.listing{display:grid;gap:28px}
+@media(min-width:900px){.listing{grid-template-columns:290px 1fr;align-items:start}}
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:18px}
+@media(min-width:900px){.filters{position:sticky;top:84px}}
+.filters fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.filters legend{font:600 12px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:8px}
+.check{display:flex;gap:10px;align-items:center;font-size:16px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--sun)}
+.range{width:100%;accent-color:var(--sun)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+/* detail */
+.crumb{padding:18px 0 8px;font-size:15px;color:var(--muted)}
+.crumb a{text-decoration:none;color:var(--sea);font-weight:500}
+.d-head{display:grid;gap:10px;margin:8px 0 22px}
+.d-grid{display:grid;gap:36px;margin-top:36px}
+@media(min-width:960px){.d-grid{grid-template-columns:1fr 360px;align-items:start}.book{position:sticky;top:84px}}
+.qf{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 28px}
+.qf div{background:var(--sand);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.qf small{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.qf strong{font-weight:600}
+.block{display:grid;gap:14px;margin-bottom:38px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.feat li{display:flex;gap:12px;align-items:center}
+.feat svg{width:24px;height:24px;color:var(--sea);flex:none}
+.rules{margin:0;padding-left:20px;display:grid;gap:6px}
+.book{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:14px;box-shadow:0 24px 50px -34px rgba(13,59,68,.5)}
+.book .big{font:600 34px/1 var(--f-display)}
+.book .two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.err{color:#a3261d;font-size:15px;min-height:22px}
+.vid{border-radius:var(--r);overflow:hidden;background:#000;max-width:340px}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.banner{background:#fbe3d4;color:#7a3511;border-radius:14px;padding:14px 18px;margin-bottom:22px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(7,28,33,.95);display:none;align-items:center;justify-content:center;padding:56px 12px 70px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:max(12px,env(safe-area-inset-top));right:12px}
+.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
+.lb .cnt{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+/* footer & wa */
+footer{background:var(--ink);color:#d3e6e3;padding:48px 0 90px}
+footer .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer h3{color:#fff;font-size:24px;margin-bottom:10px}
+footer a{color:#fff}
+footer .legal{margin-top:32px;font-size:14px;opacity:.85}
+.wa-float{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:#1f9d57;color:#fff;text-decoration:none;font-weight:600;padding:0 20px 0 16px;min-height:54px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.wa-float svg{width:26px;height:26px}
+@media(max-width:520px){.wa-float span{display:none}.wa-float{padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap in">
+  <a class="brand" href="#home" id="brand">Seaside <b>Collection</b></a>
+  <nav class="nav" aria-label="Menu" id="nav"></nav>
+  <div class="lang" role="group" aria-label="Language / Dil"><button type="button" data-lang="tr" aria-pressed="true">TR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<a class="wa-float" id="waf" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-2 1-2.300.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.4 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg><span></span></a>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photos"><button class="x" type="button" aria-label="Close">✕</button><button class="p" type="button" aria-label="Previous">‹</button><img alt=""><button class="n" type="button" aria-label="Next">›</button><div class="cnt"></div></div>
+
+<script>
+"use strict";
+/* ---------- data ---------- */
+const WA="905010518763", IG="villa_mesken";
+const T={
+tr:{
+ nHome:"Ana sayfa",nVillas:"Villalar",nOwners:"Villa sahipleri",nWa:"WhatsApp",
+ eyebrow:"Fethiye · Çalış Plajı",
+ h1:"Denizin yanında, <em>size ait</em> bir villa.",
+ sub:"Çalış Plajı'nda özel havuzlu, sakin ve doğayla iç içe villalar. Sorularınızı WhatsApp'tan doğrudan iletin.",
+ videoCap:"Seaside Villas, Çalış Plajı",
+ sArea:"Bölge",sIn:"Giriş",sOut:"Çıkış",sGuests:"Kişi",sGo:"Villaları keşfet",allAreas:"Tüm bölgeler",
+ sNote:"Tarih seçimi bilgi amaçlıdır. Müsaitlik, talebinize verdiğimiz yanıtla teyit edilir; talep aşamasında tarihler tutulmaz.",
+ whyT:"Neden Seaside Collection?",whyS:"Tatilin ihtiyaç duyduğu her şey, denize kısa bir yürüyüş mesafesinde.",
+ v1t:"Denize beş dakika",v1d:"Çalış Plajı yürüyerek 5 dakika. Market 5, şehir merkezi 10 dakika araç mesafesinde.",
+ v2t:"Size ait havuz",v2d:"Müstakil villa, özel havuz, bahçe oturma alanı ve barbekü.",
+ v3t:"Sessiz, doğayla iç içe",v3d:"Doğa manzaralı sakin bir çevre. Her odada klima, ayrıca Wi-Fi ve kendi otoparkı.",
+ v4t:"Doğrudan iletişim",v4d:"Tarih ve sorularınızı WhatsApp'tan doğrudan iletirsiniz. Yanıtı biz veririz.",
+ featT:"Öne çıkan villa",featS:"Şu an yayındaki ilk villamız.",all:"Tüm villalar",
+ tourT:"Villayı keşfedin",tourS:"Havuz, oturma alanı ve yatak odalarından kareler.",allPhotos:"Tüm fotoğraflar",
+ howT:"Nasıl rezervasyon yapılır?",
+ h1t:"Talep gönderin",h1d:"Tarih ve kişi sayısını seçip WhatsApp'tan bize iletin.",
+ h2t:"Müsaitlik teyidi",h2d:"Tarihleri biz kontrol eder ve size döneriz. Talep aşamasında tarihler sizin için tutulmaz.",
+ h3t:"Onay ve kesinleşme",h3d:"Rezervasyon, gerekli onaylar tamamlandığında kesinleşir ve tarihler o zaman size ayrılır.",
+ howNote:"Online ödeme ve online rezervasyon henüz aktif değil. Süreç şimdilik WhatsApp üzerinden yürür.",
+ revT:"Misafir yorumları",revEmpty:"Henüz yayınlanmış yorum yok. Konaklama sonrası gelen yorumlar burada gösterilecek.",
+ ownT:"Villanızı Seaside Collection'a ekleyin",ownD:"Platform, villa sahiplerinin yönetici daveti ve onayıyla katılımıyla büyür. İlgileniyorsanız bize yazın; koşulları ve süreci birlikte konuşalım.",ownBtn:"Bilgi isteyin",
+ ownPageT:"Villa sahipleri için",ownPageD:"Seaside Collection, birden fazla villayı tek çatı altında sunan bir platform olacak. Villa sahipleri davetle ve yönetici onayıyla katılır. Komisyon oranı ve sözleşme koşulları henüz kesinleşmedi; görüşme sırasında netleştirilecek.",
+ ownLi1:"Yeni villa yayına, yönetici onayından sonra girer.",ownLi2:"Sahip yalnızca kendi villalarını, fiyatlarını ve rezervasyonlarını görür.",ownLi3:"Sahip paneli henüz hazır değil; bu sayfa yalnızca ilk iletişim içindir.",
+ listT:"Villalar",listS:"Bölge, kişi sayısı ve özelliklere göre filtreleyin.",
+ fSearch:"Ara",fSearchPh:"Villa veya bölge adı",fArea:"Bölge",fGuests:"En az kişi",fAny:"Fark etmez",fPrice:"Gecelik en fazla",fFeat:"Özellikler",fSort:"Sırala",
+ sRec:"Önerilen",sPriceUp:"Fiyat: düşükten yükseğe",sCap:"Kapasite: çoktan aza",fReset:"Filtreleri temizle",
+ resN:n=>n+" villa bulundu",resNone:"Bu filtrelerle villa bulunamadı. Filtreleri gevşetmeyi deneyin.",
+ demoChip:"Örnek ilan",demoNote:"Bu bir örnek ilan taslağıdır. Bilgiler gösterim amaçlıdır; gerçek bir villa değildir.",
+ noPrice:"Fiyat eklenecek",from:"Gecelik",fromSfx:"TL'den",night:"gece",persons:"kişi",
+ crumbHome:"Ana sayfa",
+ bTitle:"Rezervasyon talebi",bFrom:"Sezon içi gecelik",bMin:"Minimum konaklama:",bDep:"Depozito:",
+ bDepD:"Kurallara uyulması ve hasar bulunmaması halinde çıkışta iade edilir.",
+ bIn:"Giriş",bOut:"Çıkış",bGuests:"Kişi sayısı",bName:"Adınız",bNote:"Notunuz (isteğe bağlı)",
+ bSend:"WhatsApp'ta talebi gönder",
+ bInfo:"Talep göndermek tarihleri tutmaz. Müsaitlik teyit edilir; rezervasyon, gerekli onaylar tamamlandığında kesinleşir. Online ödeme henüz yok.",
+ eDates:"Giriş ve çıkış tarihlerini seçin.",eOrder:"Çıkış tarihi, giriş tarihinden sonra olmalı.",eMin:n=>"Minimum konaklama "+n+" gecedir.",eName:"Lütfen adınızı yazın.",
+ about:"Villa hakkında",feats:"Olanaklar",locT:"Konum",rulesT:"Ev kuralları",priceT:"Fiyat ve depozito",videoT:"Tanıtım videosu",mapBtn:"Haritada aç",
+ qfBeds:"Yatak düzeni",qfIn:"Giriş",qfOut:"Çıkış",qfMin:"Minimum",qfPool:"Havuz",qfPoolV:"Özel, müstakil",
+ distSea:"Denize yürüyerek 5 dakika",distMkt:"Markete araçla 5 dakika",distCity:"Şehir merkezine araçla 10 dakika",
+ rule1:"Evcil hayvanlar yalnızca bahçede kabul edilir.",rule2:"Çocuklar kabul edilir.",rule3:"İç mekânda sigara içilmez.",
+ notFoundT:"Sayfa bulunamadı",notFoundD:"Aradığınız sayfa yok. Ana sayfaya dönebilirsiniz.",
+ fAddr:"Fethiye, Muğla",fContact:"İletişim",fLegal:"İlk sürüm. Online ödeme ve online rezervasyon henüz yoktur; bazı ilanlar örnektir.",fIg:"Instagram",
+ waHi:"Merhaba, Seaside Collection sitesinden yazıyorum.",
+ waReq:(v,a,b,n,g,nm,note)=>`Merhaba, ${v} için rezervasyon talebi:\nGiriş: ${a}\nÇıkış: ${b} (${n} gece)\nKişi: ${g}\nAd: ${nm}`+(note?`\nNot: ${note}`:"")+"\nMüsaitlik var mı?",
+ waOwner:"Merhaba, villamı Seaside Collection'a eklemek hakkında bilgi almak istiyorum.",
+ title:{home:"Seaside Collection – Fethiye villa kiralama",villas:"Villalar – Seaside Collection",owners:"Villa sahipleri – Seaside Collection"},
+ desc:"Fethiye Çalış Plajı'nda özel havuzlu villalar. Fotoğraflar, özellikler ve WhatsApp ile doğrudan rezervasyon talebi."
+},
+en:{
+ nHome:"Home",nVillas:"Villas",nOwners:"For owners",nWa:"WhatsApp",
+ eyebrow:"Fethiye · Çalış Beach",
+ h1:"A villa by the sea, <em>entirely yours.</em>",
+ sub:"Quiet villas with private pools, close to nature on Çalış Beach. Ask us anything directly on WhatsApp.",
+ videoCap:"Seaside Villas, Çalış Beach",
+ sArea:"Area",sIn:"Check-in",sOut:"Check-out",sGuests:"Guests",sGo:"Explore villas",allAreas:"All areas",
+ sNote:"Dates are for reference. We confirm availability in our reply; dates are not held while you are only enquiring.",
+ whyT:"Why Seaside Collection?",whyS:"Everything a holiday needs, a short walk from the sea.",
+ v1t:"Five minutes to the sea",v1d:"Çalış Beach is a 5-minute walk. Market 5 minutes and the city centre 10 minutes by car.",
+ v2t:"A pool of your own",v2d:"Detached villa with a private pool, garden seating area and barbecue.",
+ v3t:"Quiet, close to nature",v3d:"A calm setting with nature views. Air conditioning in every room, plus Wi-Fi and private parking.",
+ v4t:"Direct contact",v4d:"Send your dates and questions straight to us on WhatsApp. We answer you ourselves.",
+ featT:"Featured villa",featS:"Our first villa, live now.",all:"All villas",
+ tourT:"Take a look inside",tourS:"Frames of the pool, living area and bedrooms.",allPhotos:"All photos",
+ howT:"How booking works",
+ h1t:"Send a request",h1d:"Pick your dates and guests and send them to us on WhatsApp.",
+ h2t:"Availability check",h2d:"We check the dates and get back to you. Dates are not held while you are only enquiring.",
+ h3t:"Approval and confirmation",h3d:"A booking becomes final once the required approvals are complete. Only then are the dates reserved for you.",
+ howNote:"Online payment and online booking are not active yet. For now the process runs over WhatsApp.",
+ revT:"Guest reviews",revEmpty:"No reviews published yet. Reviews received after a stay will appear here.",
+ ownT:"List your villa on Seaside Collection",ownD:"The platform grows by invitation: villa owners join with admin approval. If you are interested, message us and we will talk through terms and process.",ownBtn:"Ask for details",
+ ownPageT:"For villa owners",ownPageD:"Seaside Collection will bring several villas under one roof. Owners join by invitation and admin approval. Commission and contract terms are not final yet and will be settled in conversation.",
+ ownLi1:"A new villa goes live only after admin approval.",ownLi2:"Owners see only their own villas, prices and bookings.",ownLi3:"The owner panel is not ready yet; this page is for first contact only.",
+ listT:"Villas",listS:"Filter by area, guests and features.",
+ fSearch:"Search",fSearchPh:"Villa or area name",fArea:"Area",fGuests:"Guests (at least)",fAny:"Any",fPrice:"Max per night",fFeat:"Features",fSort:"Sort",
+ sRec:"Recommended",sPriceUp:"Price: low to high",sCap:"Capacity: high to low",fReset:"Clear filters",
+ resN:n=>n+(n===1?" villa found":" villas found"),resNone:"No villas match these filters. Try loosening them.",
+ demoChip:"Sample listing",demoNote:"This is a sample listing draft. Details are for demonstration and it is not a real villa.",
+ noPrice:"Price to be added",from:"From",fromSfx:"TL / night",night:"nights",persons:"guests",
+ crumbHome:"Home",
+ bTitle:"Booking request",bFrom:"In-season, per night",bMin:"Minimum stay:",bDep:"Deposit:",
+ bDepD:"Refunded at check-out if the house rules were followed and nothing is damaged.",
+ bIn:"Check-in",bOut:"Check-out",bGuests:"Guests",bName:"Your name",bNote:"Your note (optional)",
+ bSend:"Send request on WhatsApp",
+ bInfo:"Sending a request does not hold the dates. Availability is confirmed, and the booking becomes final once the required approvals are complete. No online payment yet.",
+ eDates:"Choose check-in and check-out dates.",eOrder:"Check-out must be after check-in.",eMin:n=>"Minimum stay is "+n+" nights.",eName:"Please enter your name.",
+ about:"About the villa",feats:"Amenities",locT:"Location",rulesT:"House rules",priceT:"Price and deposit",videoT:"Walkthrough video",mapBtn:"Open in maps",
+ qfBeds:"Beds",qfIn:"Check-in",qfOut:"Check-out",qfMin:"Minimum",qfPool:"Pool",qfPoolV:"Private, detached",
+ distSea:"5-minute walk to the sea",distMkt:"5 minutes by car to the market",distCity:"10 minutes by car to the city centre",
+ rule1:"Pets are allowed in the garden only.",rule2:"Children are welcome.",rule3:"No smoking indoors.",
+ notFoundT:"Page not found",notFoundD:"That page does not exist. You can go back to the home page.",
+ fAddr:"Fethiye, Muğla, Türkiye",fContact:"Contact",fLegal:"First release. Online payment and online booking do not exist yet; some listings are samples.",fIg:"Instagram",
+ waHi:"Hello, I am writing from the Seaside Collection website.",
+ waReq:(v,a,b,n,g,nm,note)=>`Hello, booking request for ${v}:\nCheck-in: ${a}\nCheck-out: ${b} (${n} nights)\nGuests: ${g}\nName: ${nm}`+(note?`\nNote: ${note}`:"")+"\nIs it available?",
+ waOwner:"Hello, I would like information about adding my villa to Seaside Collection.",
+ title:{home:"Seaside Collection – villa rental in Fethiye",villas:"Villas – Seaside Collection",owners:"For villa owners – Seaside Collection"},
+ desc:"Villas with private pools on Çalış Beach, Fethiye. Photos, amenities and direct booking requests on WhatsApp."
+}};
+const FEAT={
+ pool:{tr:"Özel havuz",en:"Private pool"},jacuzzi:{tr:"Jakuzi (ana yatak odalarından birinde)",en:"Jacuzzi (in one master bedroom)"},
+ pets:{tr:"Evcil hayvan (yalnızca bahçe)",en:"Pets (garden only)"},parking:{tr:"Özel otopark",en:"Private parking"},
+ bbq:{tr:"Barbekü ve bahçe oturma alanı",en:"Barbecue and garden seating"},seawalk:{tr:"Denize yürüyerek 10 dk içinde",en:"Sea within a 10-minute walk"},
+ ac:{tr:"Her odada klima",en:"A/C in every room"},wifi:{tr:"Wi-Fi",en:"Wi-Fi"},view:{tr:"Doğa manzarası",en:"Nature view"},
+ quiet:{tr:"Sakin çevre",en:"Quiet surroundings"},baths:{tr:"Her odanın kendi banyosu",en:"Private bathroom for every room"},
+ wc:{tr:"Oturma odasında ayrı tuvalet",en:"Separate toilet off the living room"},tv:{tr:"Ana yatak odasında TV",en:"TV in the master bedroom"}
+};
+const FILTER_FEATS=["pool","jacuzzi","pets","parking","bbq","seawalk"];
+const AREAS={calis:{tr:"Çalış Plajı",en:"Çalış Beach"},olu:{tr:"Ölüdeniz",en:"Ölüdeniz"},gocek:{tr:"Göcek",en:"Göcek"}};
+const ICON={
+ pool:'<path d="M3 17c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1M3 21c1.500 0 1.500 1 3 1M8 14V6a2 2 0 0 1 4 0M16 14V6a2 2 0 0 1 4 0M8 9h8"/>',
+ jacuzzi:'<path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3ZM7 12V6a2 2 0 0 1 4 0M14 4v2M17 3v2"/>',
+ pets:'<circle cx="6" cy="10" r="1.800"/><circle cx="18" cy="10" r="1.800"/><circle cx="10" cy="5.500" r="1.800"/><circle cx="14" cy="5.500" r="1.800"/><path d="M12 12c-3 0-5.500 3-4.500 5.500 1 2 3 1.500 4.500 1.500s3.500.5 4.500-1.500C17.500 15 15 12 12 12Z"/>',
+ parking:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3.500a2.500 2.500 0 0 1 0 5H10"/>',
+ bbq:'<path d="M4 10h16a8 8 0 0 1-16 0ZM8 18l-2 3M16 18l2 3M9 6c0-1.500 1.500-1.500 1.500-3M14 6c0-1.500 1.500-1.500 1.500-3"/>',
+ seawalk:'<path d="M2 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M12 3v6M9 6l3-3 3 3"/>',
+ ac:'<path d="M12 2v20M4.500 7l15 10M19.500 7l-15 10M9 3.500l3 2 3-2M9 20.500l3-2 3 2"/>',
+ wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.500a10 10 0 0 1 14 0M8.500 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.500" r="1"/>',
+ view:'<path d="M3 20l6-10 4 6 3-4 5 8H3ZM15 5.500a2 2 0 1 0 0 .1"/>',
+ quiet:'<path d="M12 21c-5 0-8-3-8-8 5 0 8 3 8 8Zm0 0c5 0 8-3 8-8-5 0-8 3-8 8ZM12 13V3"/>',
+ baths:'<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2ZM6 12V6a2 2 0 0 1 3.500-1.300M7 19l-1 2M17 19l1 2"/>',
+ wc:'<path d="M7 3h10v7a5 5 0 0 1-10 0V3ZM12 15v6M8 21h8"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6l8-3Z"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4V5Z"/>'
+};
+const ic=(n,cls="")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||""}</svg>`;
+const IMG=[
+ ["v01","Villanın dış cephesi ve havuzu","Villa exterior and pool"],
+ ["v02","Havuz kenarında yemek masası","Dining table beside the pool"],
+ ["v03","Havuzun havadan görünümü","Aerial view of the pool"],
+ ["v04","Oturma odası","Living room"],
+ ["v05","Yatak odası","Bedroom"],
+ ["v06","İkinci yatak odası","Second bedroom"],
+ ["v07","Üçüncü yatak odası","Third bedroom"],
+ ["v08","Oturma odası, TV bölümü","Living room with TV area"],
+ ["v09","Havadan villalar ve havuzlar","Aerial view of villas and pools"],
+ ["v10","Çalış kıyısı ve çevre","Çalış coast and surroundings"]
+].map(([f,tr,en])=>({src:f+".jpg",tr,en}));
+const VILLAS=[
+ {id:"seaside-villas",real:true,name:"Seaside Villas",area:"calis",
+  loc:{tr:"Kargı, Çalış Plajı · Fethiye, Muğla",en:"Kargı, Çalış Beach · Fethiye, Muğla"},
+  guests:6,beds:{tr:"2 çift + 2 tek kişilik yatak",en:"2 double + 2 single beds"},price:16000,minNights:3,deposit:5000,
+  feats:["pool","jacuzzi","pets","parking","bbq","seawalk","ac","wifi","view","quiet","baths","wc","tv"],
+  about:{tr:"Kargı Çalış Plajı'nda, denize 5 dakikalık yürüme mesafesinde müstakil bir villa. Özel havuzu, bahçe oturma alanı ve barbekü ile sakin bir tatil sunar. Her odanın kendi banyosu vardır; ana yatak odalarından birinde jakuzi ve TV bulunur, oturma odasında ayrıca ayrı bir tuvalet yer alır.",
+         en:"A detached villa in Kargı, Çalış Beach, a 5-minute walk from the sea. A private pool, garden seating area and barbecue make for a quiet stay. Every room has its own bathroom; one master bedroom has a jacuzzi and TV, and the living room has a separate toilet."}},
+ {id:"ornek-olu",real:false,name:{tr:"Örnek Villa A",en:"Sample Villa A"},area:"olu",loc:{tr:"Ölüdeniz, Fethiye",en:"Ölüdeniz, Fethiye"},guests:4,price:null,feats:["pool","seawalk","ac","wifi"],hue:[188,40],
+  about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}},
+ {id:"ornek-gocek",real:false,name:{tr:"Örnek Villa B",en:"Sample Villa B"},area:"gocek",loc:{tr:"Göcek, Fethiye",en:"Göcek, Fethiye"},guests:8,price:null,feats:["pool","jacuzzi","bbq","parking","ac","wifi"],hue:[205,28],
+  about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}},
+ {id:"ornek-calis",real:false,name:{tr:"Örnek Villa C",en:"Sample Villa C"},area:"calis",loc:{tr:"Çalış Plajı, Fethiye",en:"Çalış Beach, Fethiye"},guests:10,price:null,feats:["pool","pets","parking","bbq","seawalk","ac","wifi"],hue:[172,48],
+  about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}}
+];
+const REVIEWS=[]; /* gerçek yorum yok; yorum geldiğinde {villa,name,date,rating,text:{tr,en}} biçiminde eklenir */
+
+/* ---------- state ---------- */
+const hot=window.claude&&window.claude.hot;
+const S={lang:"tr",f:{q:"",area:"",guests:0,price:50000,feats:[],sort:"rec"},stay:{in:"",out:"",guests:2},req:{name:"",note:""}};
+let lastView="";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const t=k=>T[S.lang][k];
+const nm=v=>typeof v.name==="string"?v.name:v.name[S.lang];
+const tl=o=>o[S.lang];
+const money=n=>n.toLocaleString("tr-TR");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const waLink=txt=>"https://wa.me/"+WA+"?text="+encodeURIComponent(txt);
+function save(){try{localStorage.setItem("sc-lang",S.lang)}catch(e){}}
+if(hot&&hot.snapshot)hot.snapshot(()=>({lang:S.lang,f:S.f,stay:S.stay,req:S.req}));
+
+/* ---------- views ---------- */
+function art(v){
+  const [h,s]=v.hue;
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="${S.lang==="tr"?"Fotoğraf eklenecek":"Photo to be added"}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${v.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 55% 82%)"/><stop offset="1" stop-color="hsl(${h} ${s+10}% 62%)"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${v.id})"/><circle cx="310" cy="80" r="30" fill="hsl(34 85% 70%)"/><path d="M0 190c40-16 80 16 120 0s80-16 120 0 80 16 160 0v110H0Z" fill="hsl(${h} 60% 40%)" opacity=".55"/><path d="M0 225c50-16 90 14 140 0s90-14 140 0 80 12 120 0v75H0Z" fill="hsl(${h} 65% 28%)" opacity=".7"/><text x="200" y="150" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#0d3b44">${S.lang==="tr"?"Fotoğraf eklenecek":"Photo to be added"}</text></svg>`;
+}
+function priceTxt(v){return v.price?`<span class="price"><small>${t("from")}</small> ${money(v.price)} ${S.lang==="tr"?"TL'den":"TL"}${S.lang==="tr"?"":" / night"}</span>`:`<span class="price"><small>${t("noPrice")}</small></span>`}
+function card(v){
+  const img=v.real?`<img src="${IMG[0].src}" alt="${tl(IMG[0])}" loading="lazy" width="464" height="832">`:art(v);
+  return `<a class="card" href="#villa-${v.id}"><div class="ph">${img}${v.real?"":`<span class="chip demo">${t("demoChip")}</span>`}</div><div class="body"><h3>${nm(v)}</h3><div class="loc">${tl(v.loc)}</div><div class="facts"><span class="chip">${v.guests} ${t("persons")}</span>${v.feats.includes("pool")?`<span class="chip">${tl(FEAT.pool)}</span>`:""}${v.feats.includes("seawalk")?`<span class="chip">${S.lang==="tr"?"Denize yakın":"Near the sea"}</span>`:""}</div>${priceTxt(v)}</div></a>`;
+}
+function searchBar(){
+  return `<div class="wrap hero-search-wrap"><form class="search" id="hs" novalidate>
+   <div class="fld"><label for="hs-area">${t("sArea")}</label><select id="hs-area"><option value="">${t("allAreas")}</option>${Object.keys(AREAS).map(k=>`<option value="${k}"${S.f.area===k?" selected":""}>${tl(AREAS[k])}</option>`).join("")}</select></div>
+   <div class="fld"><label for="hs-in">${t("sIn")}</label><input id="hs-in" type="date" min="${today()}" value="${S.stay.in}"></div>
+   <div class="fld"><label for="hs-out">${t("sOut")}</label><input id="hs-out" type="date" min="${today()}" value="${S.stay.out}"></div>
+   <div class="fld"><label for="hs-g">${t("sGuests")}</label><select id="hs-g">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}"${S.stay.guests===n?" selected":""}>${n}</option>`).join("")}</select></div>
+   <button class="btn btn-sun" type="submit">${t("sGo")}</button></form>
+   <p class="note" style="margin-top:12px">${t("sNote")}</p></div>`;
+}
+function reviewsBlock(vid){
+  const list=REVIEWS.filter(r=>!vid||r.villa===vid);
+  if(!list.length)return `<div class="empty">${t("revEmpty")}</div>`;
+  return `<div class="cards">${list.map(r=>`<div class="val"><strong>${"★".repeat(r.rating)}</strong><p>${r.text[S.lang]}</p><small>${r.name}</small></div>`).join("")}</div>`;
+}
+function vHome(){
+  const fv=VILLAS[0];
+  return `<section class="hero"><div class="wrap grid">
+   <div class="hero-copy"><span class="eyebrow">${t("eyebrow")}</span><h1>${t("h1")}</h1><p class="sub">${t("sub")}</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-sun" href="#villas">${t("sGo")}</a><a class="btn btn-wa" href="${waLink(t("waHi"))}" target="_blank" rel="noopener">${t("nWa")}</a></div></div>
+   <div class="hero-video"><video autoplay muted loop playsinline preload="auto" poster="${IMG[9].src}" aria-label="${t("videoCap")}"><source src="hero.mp4" type="video/mp4"></video><div class="cap">${t("videoCap")}</div></div>
+  </div></section>${searchBar()}
+  <section class="sec"><div class="wrap"><div class="head"><span class="eyebrow">Seaside</span><h2>${t("whyT")}</h2><p class="note">${t("whyS")}</p></div>
+   <div class="vals">${[["seawalk","v1"],["pool","v2"],["quiet","v3"],["chat","v4"]].map(([i,k])=>`<div class="val">${ic(i)}<h3>${t(k+"t")}</h3><p>${t(k+"d")}</p></div>`).join("")}</div></div></section>
+  <section class="sec alt"><div class="wrap"><div class="head"><span class="eyebrow">${t("featT")}</span><h2>${nm(fv)}</h2><p class="note">${t("featS")}</p></div>
+   <div class="cards" style="max-width:420px">${card(fv)}</div>
+   <p style="margin-top:22px"><a class="btn btn-line" href="#villas">${t("all")}</a></p></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><span class="eyebrow">${t("tourT")}</span><h2>${t("tourT")}</h2><p class="note">${t("tourS")}</p></div>${mosaic()}</div></section>
+  <section class="sec alt"><div class="wrap"><div class="head"><h2>${t("howT")}</h2></div>
+   <div class="steps">${[1,2,3].map(n=>`<div class="step"><b>${n}</b><h3>${t("h"+n+"t")}</h3><p>${t("h"+n+"d")}</p></div>`).join("")}</div><p class="note" style="margin-top:22px">${t("howNote")}</p></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>${t("revT")}</h2></div>${reviewsBlock()}</div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="cta"><h2>${t("ownT")}</h2><p>${t("ownD")}</p><a class="btn btn-sun" href="#owners">${t("ownBtn")}</a></div></div></section>`;
+}
+function mosaic(){
+  const sh=IMG.slice(0,5);
+  return `<div class="mosaic" role="group">${sh.map((m,i)=>`<button type="button" data-lb="${i}" aria-label="${tl(m)}"><img src="${m.src}" alt="${tl(m)}" loading="lazy">${i===4?`<span class="more">${t("allPhotos")} (${IMG.length})</span>`:""}</button>`).join("")}</div>`;
+}
+function filterVillas(){
+  const f=S.f,q=f.q.trim().toLowerCase();
+  let r=VILLAS.filter(v=>{
+    const text=(nm(v)+" "+tl(v.loc)).toLowerCase();
+    if(q&&!text.includes(q))return false;
+    if(f.area&&v.area!==f.area)return false;
+    if(f.guests&&v.guests<f.guests)return false;
+    if(v.price!==null&&v.price>f.price)return false;
+    if(v.price===null&&f.price<50000)return false;
+    return f.feats.every(x=>v.feats.includes(x));
+  });
+  if(f.sort==="price")r.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
+  else if(f.sort==="cap")r.sort((a,b)=>b.guests-a.guests);
+  else r.sort((a,b)=>(b.real-a.real));
+  return r;
+}
+function resultsHtml(){
+  const r=filterVillas();
+  return `<div class="bar"><strong aria-live="polite">${t("resN")(r.length)}</strong><button class="btn btn-line" type="button" data-act="reset" style="min-height:40px">${t("fReset")}</button></div>`+
+    (r.length?`<div class="cards">${r.map(card).join("")}</div>`:`<div class="empty">${t("resNone")}</div>`);
+}
+function vList(){
+  const f=S.f;
+  return `<section class="sec" style="padding-top:clamp(32px,6vw,64px)"><div class="wrap"><div class="head"><span class="eyebrow">Seaside Collection</span><h1 style="font-size:clamp(40px,7vw,72px)">${t("listT")}</h1><p class="note">${t("listS")}</p></div>
+  <div class="listing"><form class="filters" id="ff" novalidate>
+   <div class="fld"><label for="f-q">${t("fSearch")}</label><input id="f-q" type="search" placeholder="${t("fSearchPh")}" value="${f.q.replace(/"/g,"&quot;")}"></div>
+   <div class="fld"><label for="f-area">${t("fArea")}</label><select id="f-area"><option value="">${t("allAreas")}</option>${Object.keys(AREAS).map(k=>`<option value="${k}"${f.area===k?" selected":""}>${tl(AREAS[k])}</option>`).join("")}</select></div>
+   <div class="fld"><label for="f-g">${t("fGuests")}</label><select id="f-g"><option value="0">${t("fAny")}</option>${[2,4,6,8,10].map(n=>`<option value="${n}"${f.guests===n?" selected":""}>${n}+</option>`).join("")}</select></div>
+   <div class="fld"><label for="f-p">${t("fPrice")}: <span id="f-pv">${f.price>=50000?(S.lang==="tr"?"Sınırsız":"Any"):money(f.price)+" TL"}</span></label><input class="range" id="f-p" type="range" min="5000" max="50000" step="1000" value="${f.price}"></div>
+   <fieldset><legend>${t("fFeat")}</legend>${FILTER_FEATS.map(k=>`<label class="check"><input type="checkbox" data-feat="${k}"${f.feats.includes(k)?" checked":""}> ${tl(FEAT[k])}</label>`).join("")}</fieldset>
+   <div class="fld"><label for="f-s">${t("fSort")}</label><select id="f-s"><option value="rec"${f.sort==="rec"?" selected":""}>${t("sRec")}</option><option value="price"${f.sort==="price"?" selected":""}>${t("sPriceUp")}</option><option value="cap"${f.sort==="cap"?" selected":""}>${t("sCap")}</option></select></div>
+  </form><div id="res">${resultsHtml()}</div></div></div></section>`;
+}
+function nights(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+function vDetail(v){
+  const real=v.real;
+  const gal=real?`<div class="mosaic">${IMG.slice(0,5).map((m,i)=>`<button type="button" data-lb="${i}" aria-label="${tl(m)}"><img src="${m.src}" alt="${tl(m)}"${i?` loading="lazy"`:""}>${i===4?`<span class="more">${t("allPhotos")} (${IMG.length})</span>`:""}</button>`).join("")}</div>`:`<div style="border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-height:420px">${art(v)}</div>`;
+  const book=real?`<aside class="book" aria-labelledby="bk-t"><h3 id="bk-t">${t("bTitle")}</h3>
+   <div><div class="note">${t("bFrom")}</div><div class="big">${money(v.price)} TL</div></div>
+   <p class="note">${t("bMin")} ${v.minNights} ${t("night")} · ${t("bDep")} ${money(v.deposit)} TL</p>
+   <form id="rq" novalidate><div class="two"><div class="fld"><label for="r-in">${t("bIn")}</label><input id="r-in" type="date" min="${today()}" value="${S.stay.in}"></div><div class="fld"><label for="r-out">${t("bOut")}</label><input id="r-out" type="date" min="${today()}" value="${S.stay.out}"></div></div>
+   <div class="fld" style="margin-top:12px"><label for="r-g">${t("bGuests")}</label><select id="r-g">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${S.stay.guests===n?" selected":""}>${n}</option>`).join("")}</select></div>
+   <div class="fld" style="margin-top:12px"><label for="r-n">${t("bName")}</label><input id="r-n" type="text" autocomplete="name" value="${S.req.name.replace(/"/g,"&quot;")}"></div>
+   <div class="fld" style="margin-top:12px"><label for="r-t">${t("bNote")}</label><textarea id="r-t">${S.req.note.replace(/</g,"&lt;")}</textarea></div>
+   <div class="err" id="r-e" role="alert"></div><button class="btn btn-wa" type="submit" style="width:100%">${t("bSend")}</button></form>
+   <p class="note">${t("bInfo")}</p></aside>`:`<aside class="book"><h3>${t("bTitle")}</h3><div class="banner" style="margin:0">${t("demoNote")}</div></aside>`;
+  return `<div class="wrap"><div class="crumb"><a href="#home">${t("crumbHome")}</a> / <a href="#villas">${t("nVillas")}</a> / ${nm(v)}</div>
+  <div class="d-head">${real?"":`<span class="chip demo" style="justify-self:start">${t("demoChip")}</span>`}<h1 style="font-size:clamp(40px,7vw,76px)">${nm(v)}</h1><div class="loc" style="font-size:18px">${tl(v.loc)}</div></div>
+  ${real?"":`<div class="banner">${t("demoNote")}</div>`}${gal}
+  <div class="d-grid"><div>
+   <div class="qf" style="margin-top:0">${real?`<div><small>${t("qfBeds")}</small><strong>${tl(v.beds)}</strong></div><div><small>${t("qfIn")}</small><strong>16:00</strong></div><div><small>${t("qfOut")}</small><strong>10:00</strong></div><div><small>${t("qfMin")}</small><strong>${v.minNights} ${t("night")}</strong></div><div><small>${t("qfPool")}</small><strong>${t("qfPoolV")}</strong></div>`:`<div><small>${t("sGuests")}</small><strong>${v.guests}</strong></div>`}</div>
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("about")}</h2><p>${tl(v.about)}</p></section>
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("feats")}</h2><ul class="feat">${v.feats.map(k=>`<li>${ic(k)}<span>${tl(FEAT[k])}</span></li>`).join("")}</ul></section>
+   ${real?`<section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("locT")}</h2><ul class="rules"><li>${t("distSea")}</li><li>${t("distMkt")}</li><li>${t("distCity")}</li></ul><p><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Çalış Plajı Fethiye")}" target="_blank" rel="noopener">${t("mapBtn")}</a></p></section>
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("rulesT")}</h2><ul class="rules"><li>${t("rule1")}</li><li>${t("rule2")}</li><li>${t("rule3")}</li></ul></section>
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("priceT")}</h2><p>${t("bFrom")}: <strong>${money(v.price)} TL</strong> · ${t("bMin")} ${v.minNights} ${t("night")}</p><p>${t("bDep")} ${money(v.deposit)} TL. ${t("bDepD")}</p></section>
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("videoT")}</h2><div class="vid"><video controls muted playsinline preload="metadata" poster="${IMG[9].src}"><source src="hero.mp4" type="video/mp4"></video></div></section>`:""}
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("revT")}</h2>${reviewsBlock(v.id)}</section>
+  </div>${book}</div></div><div style="height:56px"></div>`;
+}
+function vOwners(){
+  return `<section class="sec"><div class="wrap" style="max-width:820px"><div class="head"><span class="eyebrow">Seaside Collection</span><h1 style="font-size:clamp(40px,7vw,72px)">${t("ownPageT")}</h1><p>${t("ownPageD")}</p></div>
+  <ul class="feat" style="grid-template-columns:1fr;margin-bottom:28px">${["ownLi1","ownLi2","ownLi3"].map(k=>`<li>${ic("shield")}<span>${t(k)}</span></li>`).join("")}</ul>
+  <a class="btn btn-wa" href="${waLink(t("waOwner"))}" target="_blank" rel="noopener">${t("ownBtn")}</a></div></section>`;
+}
+function vNF(){return `<section class="sec"><div class="wrap"><div class="head"><h1>${t("notFoundT")}</h1><p>${t("notFoundD")}</p></div><a class="btn btn-ink" href="#home">${t("crumbHome")}</a></div></section>`}
+
+/* ---------- shell ---------- */
+function route(){const h=location.hash.replace(/^#/,"");return h||"home"}
+function render(){
+  const r=route();let html,title=T[S.lang].title.home,view="home";
+  if(r==="home"){html=vHome();}
+  else if(r==="villas"){html=vList();title=T[S.lang].title.villas;view="villas"}
+  else if(r==="owners"){html=vOwners();title=T[S.lang].title.owners;view="owners"}
+  else if(r.startsWith("villa-")){const v=VILLAS.find(x=>"villa-"+x.id===r);if(v){html=vDetail(v);title=nm(v)+" – Seaside Collection";view="villas"}else{html=vNF();view="nf"}}
+  else{html=vNF();view="nf"}
+  $("#app").innerHTML=html;
+  document.documentElement.lang=S.lang;
+  document.title=title;
+  const md=$('meta[name="description"]');if(md)md.setAttribute("content",t("desc"));
+  $("#nav").innerHTML=`<a class="hide-s" href="#home"${view==="home"?' aria-current="page"':""}>${t("nHome")}</a><a href="#villas"${view==="villas"?' aria-current="page"':""}>${t("nVillas")}</a><a class="hide-m" href="#owners"${view==="owners"?' aria-current="page"':""}>${t("nOwners")}</a>`;
+  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===S.lang)));
+  $("#waf").href=waLink(t("waHi"));$("#waf span").textContent=t("nWa");
+  $("#foot").innerHTML=`<div class="wrap"><div class="cols"><div><h3>Seaside Collection</h3><p>${t("fAddr")}</p></div><div><h3>${t("fContact")}</h3><p>WhatsApp: <a href="${waLink(t("waHi"))}" target="_blank" rel="noopener">+90 501 051 87 63</a></p><p>${t("fIg")}: <a href="https://www.instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></p></div><div><h3>${t("nVillas")}</h3><p><a href="#villas">${t("all")}</a></p><p><a href="#owners">${t("nOwners")}</a></p></div></div><p class="legal">© 2026 Seaside Collection · ${t("fLegal")}</p></div>`;
+  if(lastView!==r){window.scrollTo(0,0);lastView=r}
+  const vid=$(".hero-video video");if(vid){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(()=>{})}
+}
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const lb=e.target.closest("[data-lb]");if(lb){openLb(+lb.dataset.lb);return}
+  const lg=e.target.closest("[data-lang]");if(lg){S.lang=lg.dataset.lang;save();render();return}
+  const ac=e.target.closest("[data-act]");
+  if(ac&&ac.dataset.act==="reset"){S.f={q:"",area:"",guests:0,price:50000,feats:[],sort:"rec"};render()}
+});
+document.addEventListener("input",e=>{
+  const id=e.target.id,f=S.f;let list=false;
+  if(id==="f-q"){f.q=e.target.value;list=true}
+  else if(id==="f-p"){f.price=+e.target.value;$("#f-pv").textContent=f.price>=50000?(S.lang==="tr"?"Sınırsız":"Any"):money(f.price)+" TL";list=true}
+  else if(e.target.dataset&&e.target.dataset.feat){const k=e.target.dataset.feat;f.feats=e.target.checked?[...new Set([...f.feats,k])]:f.feats.filter(x=>x!==k);list=true}
+  else if(id==="r-n")S.req.name=e.target.value;
+  else if(id==="r-t")S.req.note=e.target.value;
+  if(list&&$("#res"))$("#res").innerHTML=resultsHtml();
+});
+document.addEventListener("change",e=>{
+  const id=e.target.id,f=S.f;
+  if(id==="f-area"){f.area=e.target.value;$("#res").innerHTML=resultsHtml()}
+  else if(id==="f-g"){f.guests=+e.target.value;$("#res").innerHTML=resultsHtml()}
+  else if(id==="f-s"){f.sort=e.target.value;$("#res").innerHTML=resultsHtml()}
+  else if(id==="hs-area")f.area=e.target.value;
+  else if(id==="hs-in"){S.stay.in=e.target.value;const o=$("#hs-out");if(o&&o.value&&o.value<=S.stay.in){o.value="";S.stay.out=""}}
+  else if(id==="hs-out")S.stay.out=e.target.value;
+  else if(id==="hs-g")S.stay.guests=+e.target.value;
+  else if(id==="r-in")S.stay.in=e.target.value;
+  else if(id==="r-out")S.stay.out=e.target.value;
+  else if(id==="r-g")S.stay.guests=+e.target.value;
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="hs"){location.hash="villas";render();return}
+  if(e.target.id==="rq"){
+    const v=VILLAS[0],a=$("#r-in").value,b=$("#r-out").value,g=$("#r-g").value,n=$("#r-n").value.trim(),note=$("#r-t").value.trim(),err=$("#r-e");
+    S.stay={in:a,out:b,guests:+g};S.req={name:n,note:note};
+    err.style.color="";if(!a||!b){err.textContent=t("eDates");return}
+    if(b<=a){err.textContent=t("eOrder");return}
+    const nn=nights(a,b);
+    if(nn<v.minNights){err.textContent=t("eMin")(v.minNights);return}
+    if(!n){err.textContent=t("eName");return}
+    err.style.color="";err.textContent="";
+    const url=waLink(T[S.lang].waReq(nm(v),a,b,nn,g,n,note));
+    err.style.color="#0d3b44";
+    err.innerHTML=`<a href="${url}" target="_blank" rel="noopener" style="font-weight:600">${S.lang==="tr"?"Mesaj hazır: WhatsApp'ta açmak için dokunun":"Message ready: tap to open WhatsApp"}</a>`;
+    try{window.open(url,"_blank","noopener")}catch(x){}
+  }
+});
+window.addEventListener("hashchange",render);
+/* lightbox */
+let li=0;const LB=$("#lb"),LI=$("#lb img");
+function showLb(){const m=IMG[li];LI.src=m.src;LI.alt=tl(m);$(".cnt",LB).textContent=(li+1)+" / "+IMG.length}
+function openLb(i){li=i;showLb();LB.classList.add("on");$(".x",LB).focus()}
+function closeLb(){LB.classList.remove("on")}
+function stepLb(d){li=(li+d+IMG.length)%IMG.length;showLb()}
+$(".x",LB).onclick=closeLb;$(".p",LB).onclick=()=>stepLb(-1);$(".n",LB).onclick=()=>stepLb(1);
+LB.addEventListener("click",e=>{if(e.target===LB)closeLb()});
+document.addEventListener("keydown",e=>{if(!LB.classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")stepLb(1);if(e.key==="ArrowLeft")stepLb(-1)});
+let tx=0;LB.addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX},{passive:true});
+LB.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)stepLb(d<0?1:-1)},{passive:true});
+/* boot */
+function start(d){
+  let lang=null;try{lang=localStorage.getItem("sc-lang")}catch(e){}
+  if(!lang)lang=(navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en";
+  S.lang=lang;
+  if(d&&d.lang){S.lang=d.lang;if(d.f)S.f=d.f;if(d.stay)S.stay=d.stay;if(d.req)S.req=d.req}
+  render();
+}
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+</script>
+</body>
+</html>

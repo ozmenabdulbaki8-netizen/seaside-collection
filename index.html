@@ -365,20 +365,23 @@ const IMG=[
  ["v09","Havadan villalar ve havuzlar","Aerial view of villas and pools"],
  ["v10","Çalış kıyısı ve çevre","Çalış coast and surroundings"]
 ].map(([f,tr,en])=>({src:f+".jpg",tr,en}));
-const VILLAS=[
+const ALL_VILLAS=[
  {id:"seaside-villas",real:true,name:"Seaside Villas",area:"calis",
   loc:{tr:"Kargı, Çalış Plajı · Fethiye, Muğla",en:"Kargı, Çalış Beach · Fethiye, Muğla"},
   guests:6,beds:{tr:"2 çift + 2 tek kişilik yatak",en:"2 double + 2 single beds"},price:16000,minNights:3,deposit:5000,
   feats:["pool","jacuzzi","pets","parking","bbq","seawalk","ac","wifi","view","quiet","baths","wc","tv"],
   about:{tr:"Kargı Çalış Plajı'nda, denize 5 dakikalık yürüme mesafesinde müstakil bir villa. Özel havuzu, bahçe oturma alanı ve barbekü ile sakin bir tatil sunar. Her odanın kendi banyosu vardır; ana yatak odalarından birinde jakuzi ve TV bulunur, oturma odasında ayrıca ayrı bir tuvalet yer alır.",
          en:"A detached villa in Kargı, Çalış Beach, a 5-minute walk from the sea. A private pool, garden seating area and barbecue make for a quiet stay. Every room has its own bathroom; one master bedroom has a jacuzzi and TV, and the living room has a separate toilet."}},
- {id:"ornek-olu",real:false,name:{tr:"Örnek Villa A",en:"Sample Villa A"},area:"olu",loc:{tr:"Ölüdeniz, Fethiye",en:"Ölüdeniz, Fethiye"},guests:4,price:null,feats:["pool","seawalk","ac","wifi"],hue:[188,40],
+ {id:"ornek-olu",real:false,hidden:true,name:{tr:"Örnek Villa A",en:"Sample Villa A"},area:"olu",loc:{tr:"Ölüdeniz, Fethiye",en:"Ölüdeniz, Fethiye"},guests:4,price:null,feats:["pool","seawalk","ac","wifi"],hue:[188,40],
   about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}},
- {id:"ornek-gocek",real:false,name:{tr:"Örnek Villa B",en:"Sample Villa B"},area:"gocek",loc:{tr:"Göcek, Fethiye",en:"Göcek, Fethiye"},guests:8,price:null,feats:["pool","jacuzzi","bbq","parking","ac","wifi"],hue:[205,28],
+ {id:"ornek-gocek",real:false,hidden:true,name:{tr:"Örnek Villa B",en:"Sample Villa B"},area:"gocek",loc:{tr:"Göcek, Fethiye",en:"Göcek, Fethiye"},guests:8,price:null,feats:["pool","jacuzzi","bbq","parking","ac","wifi"],hue:[205,28],
   about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}},
- {id:"ornek-calis",real:false,name:{tr:"Örnek Villa C",en:"Sample Villa C"},area:"calis",loc:{tr:"Çalış Plajı, Fethiye",en:"Çalış Beach, Fethiye"},guests:10,price:null,feats:["pool","pets","parking","bbq","seawalk","ac","wifi"],hue:[172,48],
+ {id:"ornek-calis",real:false,hidden:true,name:{tr:"Örnek Villa C",en:"Sample Villa C"},area:"calis",loc:{tr:"Çalış Plajı, Fethiye",en:"Çalış Beach, Fethiye"},guests:10,price:null,feats:["pool","pets","parking","bbq","seawalk","ac","wifi"],hue:[172,48],
   about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}}
 ];
+/* örnek ilanlar gizli (hidden:true); silinmedi, hidden kaldırılınca yeniden görünür */
+const VILLAS=ALL_VILLAS.filter(v=>!v.hidden);
+Object.keys(AREAS).forEach(k=>{if(!VILLAS.some(v=>v.area===k))delete AREAS[k]});
 const REVIEWS=[]; /* gerçek yorum yok; yorum geldiğinde {villa,name,date,rating,text:{tr,en}} biçiminde eklenir */
 
 /* ---------- state ---------- */

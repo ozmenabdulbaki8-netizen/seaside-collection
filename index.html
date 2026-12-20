@@ -180,14 +180,18 @@ p{margin:0}
 .lb.on{display:block}
 .lb .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:64px 12px 76px;overflow:hidden;touch-action:none;cursor:zoom-in}
 .lb.zoomed .stage{cursor:grab}
-.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;transform-origin:50% 50%;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .lb button{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
 .lb button:hover{background:rgba(255,255,255,.28)}
 .lb button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .lb .x{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:52px;height:52px;background:#fff;color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:3}
 .lb .x:hover{background:var(--sand)}
 .lb .x svg{width:22px;height:22px}
-.lb .p,.lb .n{top:50%;margin-top:-24px;z-index:2}
+.lb .p,.lb .n{top:50%;margin-top:-24px;z-index:2;transition:opacity .15s}
+.lb.zoomed .p,.lb.zoomed .n{opacity:0;pointer-events:none}
+.lb .rz{display:none;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));width:auto;height:52px;border-radius:26px;padding:0 20px 0 16px;gap:8px;grid-auto-flow:column;font:600 15px/1 var(--f-body);background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.6);z-index:3}
+.lb .rz svg{width:20px;height:20px}
+.lb.zoomed .rz{display:grid}
 .lb .p{left:10px}.lb .n{right:10px}
 .lb .zc{position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:2}
 .lb .zc button{position:static;width:44px;height:44px;font-size:26px}
@@ -218,7 +222,7 @@ footer .legal{margin-top:32px;font-size:14px;opacity:.85}
 <main id="app"></main>
 <footer id="foot"></footer>
 <a class="wa-float" id="waf" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-2 1-2.300.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.4 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg><span></span></a>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photos"><div class="stage"><img alt="" draggable="false"></div><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="p" type="button" aria-label="Previous">‹</button><button class="n" type="button" aria-label="Next">›</button><div class="zc"><button class="zo" type="button" aria-label="Zoom out">−</button><button class="zi" type="button" aria-label="Zoom in">+</button></div><div class="cnt"></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photos"><div class="stage"><img alt="" draggable="false"></div><button class="rz" type="button" aria-label="Reset zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span class="rzt">Reset zoom</span></button><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="p" type="button" aria-label="Previous">‹</button><button class="n" type="button" aria-label="Next">›</button><div class="zc"><button class="zo" type="button" aria-label="Zoom out">−</button><button class="zi" type="button" aria-label="Zoom in">+</button></div><div class="cnt"></div></div></div>
 
 <script src="firebase-config.js"></script>
 <script src="seaside-cal.js"></script>
@@ -630,69 +634,90 @@ document.addEventListener("submit",e=>{
 });
 window.addEventListener("hashchange",render);
 /* lightbox */
-const LBT={tr:{enlarge:"Büyüt",close:"Kapat",prev:"Önceki fotoğraf",next:"Sonraki fotoğraf",zin:"Yakınlaştır",zout:"Uzaklaştır",dlg:"Fotoğraflar"},en:{enlarge:"Enlarge",close:"Close",prev:"Previous photo",next:"Next photo",zin:"Zoom in",zout:"Zoom out",dlg:"Photos"}};
+const LBT={tr:{enlarge:"Büyüt",close:"Kapat",prev:"Önceki fotoğraf",next:"Sonraki fotoğraf",zin:"Yakınlaştır",zout:"Uzaklaştır",reset:"Normal boyut",dlg:"Fotoğraflar"},en:{enlarge:"Enlarge",close:"Close",prev:"Previous photo",next:"Next photo",zin:"Zoom in",zout:"Zoom out",reset:"Reset zoom",dlg:"Photos"}};
 let li=0,lastFocus=null;const LB=$("#lb"),LI=$("#lb img"),ST=$(".stage",LB);
-let sc=1,px=0,py=0,gMoved=false;const MAXZ=5;
-function applyZ(){LI.style.transform="translate("+px+"px,"+py+"px) scale("+sc+")";LB.classList.toggle("zoomed",sc>1.01);$(".zo",LB).disabled=sc<=1.01;$(".zi",LB).disabled=sc>=MAXZ-.01}
-function clampZ(){const mx=Math.max(0,(LI.offsetWidth*sc-ST.clientWidth)/2+30),my=Math.max(0,(LI.offsetHeight*sc-ST.clientHeight)/2+30);px=Math.min(mx,Math.max(-mx,px));py=Math.min(my,Math.max(-my,py))}
-function resetZ(){sc=1;px=0;py=0;applyZ()}
-function zoomAt(ns,cx,cy){ns=Math.min(MAXZ,Math.max(1,ns));const r=ST.getBoundingClientRect(),ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2),k=ns/sc;px=ox-(ox-px)*k;py=oy-(oy-py)*k;sc=ns;if(sc<=1.01){sc=1;px=0;py=0}clampZ();applyZ()}
-function zoomMid(f){const r=ST.getBoundingClientRect();zoomAt(sc*f,r.left+r.width/2,r.top+r.height/2)}
-function lbLabels(){const L=LBT[S.lang]||LBT.tr;LB.setAttribute("aria-label",L.dlg);$(".x",LB).setAttribute("aria-label",L.close);$(".p",LB).setAttribute("aria-label",L.prev);$(".n",LB).setAttribute("aria-label",L.next);$(".zi",LB).setAttribute("aria-label",L.zin);$(".zo",LB).setAttribute("aria-label",L.zout)}
-function showLb(){const m=IMG[li];resetZ();LI.src=m.src;LI.alt=tl(m);$(".cnt",LB).textContent=(li+1)+" / "+IMG.length;lbLabels()}
+/* zoom state: image is scaled uniformly (aspect ratio always kept) around its own centre, then translated */
+let sc=1,px=0,py=0;const MAXZ=4,TAPZ=2.5,MINZ=.6;
+function applyZ(anim){LI.style.transition=anim?"transform .22s ease-out":"none";LI.style.transform="translate("+px+"px,"+py+"px) scale("+sc+")";const z=sc>1.01;LB.classList.toggle("zoomed",z);$(".zo",LB).disabled=!z;$(".zi",LB).disabled=sc>=MAXZ-.01}
+function imgCenter(){const r=LI.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+/* keep the picture inside the screen: edges may not leave a gap once the picture is larger than the screen; m = temporary overscroll while dragging */
+function clampZ(m){m=m||0;const vw=ST.clientWidth,vh=ST.clientHeight,W=LI.offsetWidth*sc,H=LI.offsetHeight*sc,ox=LI.offsetLeft+LI.offsetWidth/2-vw/2,oy=LI.offsetTop+LI.offsetHeight/2-vh/2;
+  if(W>vw){px=Math.min(W/2-vw/2-ox+m,Math.max(vw/2-W/2-ox-m,px))}else px=-ox;
+  if(H>vh){py=Math.min(H/2-vh/2-oy+m,Math.max(vh/2-H/2-oy-m,py))}else py=-oy}
+function resetZ(anim){sc=1;px=0;py=0;applyZ(anim)}
+/* zoom to ns keeping the picture point under (cx,cy) fixed, like a phone gallery */
+function zoomAt(ns,cx,cy,anim){ns=Math.min(MAXZ,Math.max(1,ns));if(ns<=1.01){resetZ(anim);return}const c=imgCenter(),k=ns/sc;px+=(cx-c[0])*(1-k);py+=(cy-c[1])*(1-k);sc=ns;clampZ(0);applyZ(anim)}
+function zoomMid(f){const r=ST.getBoundingClientRect();zoomAt(sc*f,r.left+r.width/2,r.top+r.height/2,true)}
+function lbLabels(){const L=LBT[S.lang]||LBT.tr;LB.setAttribute("aria-label",L.dlg);$(".x",LB).setAttribute("aria-label",L.close);$(".p",LB).setAttribute("aria-label",L.prev);$(".n",LB).setAttribute("aria-label",L.next);$(".zi",LB).setAttribute("aria-label",L.zin);$(".zo",LB).setAttribute("aria-label",L.zout);$(".rz",LB).setAttribute("aria-label",L.reset);$(".rzt",LB).textContent=L.reset}
+function showLb(){const m=IMG[li];resetZ(false);LI.src=m.src;LI.alt=tl(m);$(".cnt",LB).textContent=(li+1)+" / "+IMG.length;lbLabels()}
 function openLb(i){lastFocus=document.activeElement;li=i;showLb();LB.classList.add("on");document.documentElement.style.overflow="hidden";$(".x",LB).focus()}
-function closeLb(){LB.classList.remove("on");document.documentElement.style.overflow="";resetZ();if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+function closeLb(){LB.classList.remove("on");document.documentElement.style.overflow="";resetZ(false);ptrs.clear();gs=null;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
 function stepLb(d){li=(li+d+IMG.length)%IMG.length;showLb()}
 $(".x",LB).onclick=closeLb;$(".p",LB).onclick=()=>stepLb(-1);$(".n",LB).onclick=()=>stepLb(1);
-$(".zi",LB).onclick=()=>zoomMid(1.5);$(".zo",LB).onclick=()=>zoomMid(1/1.5);
-ST.addEventListener("click",e=>{if(gMoved){gMoved=false;return}if(e.target===ST&&sc===1)closeLb()});
-document.addEventListener("keydown",e=>{if(!LB.classList.contains("on"))return;if(e.key==="Escape")closeLb();else if(e.key==="ArrowRight")stepLb(1);else if(e.key==="ArrowLeft")stepLb(-1);else if(e.key==="+"||e.key==="=")zoomMid(1.5);else if(e.key==="-")zoomMid(1/1.5);else if(e.key==="0")resetZ()});
-/* touch: pinch zoom, pan when zoomed, swipe to change photo, double tap */
-let g=null,lastTap={t:0,x:0,y:0},lastTouch=0;
-const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
-ST.addEventListener("touchstart",e=>{
-  if(e.touches.length===2){const m=mid(e.touches);g={mode:"pinch",d0:dist(e.touches),s0:sc,m0:m,px0:px,py0:py,pinched:true};gMoved=true}
-  else if(e.touches.length===1){const t=e.touches[0];g={mode:"one",x0:t.clientX,y0:t.clientY,px0:px,py0:py,pinched:g&&g.pinched&&e.touches.length>1,t0:Date.now(),moved:false}}
-},{passive:true});
-ST.addEventListener("touchmove",e=>{
-  if(!g)return;e.preventDefault();
-  if(e.touches.length===2){
-    if(g.mode!=="pinch"){g={mode:"pinch",d0:dist(e.touches),s0:sc,m0:mid(e.touches),px0:px,py0:py,pinched:true}}
-    const m=mid(e.touches),ns=Math.min(MAXZ,Math.max(.8,g.s0*dist(e.touches)/g.d0));
-    const r=ST.getBoundingClientRect(),ox=g.m0[0]-(r.left+r.width/2),oy=g.m0[1]-(r.top+r.height/2),k=ns/g.s0;
-    sc=ns;px=ox-(ox-g.px0)*k+(m[0]-g.m0[0]);py=oy-(oy-g.py0)*k+(m[1]-g.m0[1]);
-    if(sc>1)clampZ();applyZ();gMoved=true;
-  }else if(e.touches.length===1&&g.mode==="one"){
-    const t=e.touches[0],dx=t.clientX-g.x0,dy=t.clientY-g.y0;
-    if(Math.abs(dx)>6||Math.abs(dy)>6)g.moved=true;
-    if(sc>1.01){px=g.px0+dx;py=g.py0+dy;clampZ();applyZ();gMoved=true}
-  }
-},{passive:false});
-ST.addEventListener("touchend",e=>{
-  lastTouch=Date.now();if(!g)return;
-  if(g.mode==="pinch"){
-    if(e.touches.length<2){if(sc<1.05)resetZ();else{clampZ();applyZ()}g={mode:"done",pinched:true};setTimeout(()=>{g=null;gMoved=false},60)}
-    return;
-  }
-  if(g.mode==="one"&&e.touches.length===0){
-    const t=e.changedTouches[0],dx=t.clientX-g.x0,dy=t.clientY-g.y0;
-    if(sc<=1.01&&!g.pinched&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){e.cancelable&&e.preventDefault();stepLb(dx<0?1:-1);gMoved=true;g=null;setTimeout(()=>{gMoved=false},60);return}
-    if(!g.moved&&Date.now()-g.t0<300){
-      const now=Date.now();
-      if(now-lastTap.t<320&&Math.hypot(t.clientX-lastTap.x,t.clientY-lastTap.y)<30){e.cancelable&&e.preventDefault();lastTap.t=0;if(sc>1.01)resetZ();else zoomAt(2.5,t.clientX,t.clientY);gMoved=true;setTimeout(()=>{gMoved=false},60)}
-      else lastTap={t:now,x:t.clientX,y:t.clientY};
-    }
-    g=null;
-  }
-},{passive:false});
-ST.addEventListener("touchcancel",()=>{g=null;gMoved=false},{passive:true});
-/* mouse: wheel zoom, double-click, drag to pan */
-ST.addEventListener("wheel",e=>{e.preventDefault();zoomAt(sc*Math.exp(-Math.max(-300,Math.min(300,e.deltaY))*.002),e.clientX,e.clientY)},{passive:false});
-ST.addEventListener("dblclick",e=>{if(Date.now()-lastTouch<600)return;if(sc>1.01)resetZ();else zoomAt(2.5,e.clientX,e.clientY)});
-let md=null;
-ST.addEventListener("mousedown",e=>{if(sc>1.01&&e.button===0){md={x:e.clientX,y:e.clientY,px0:px,py0:py};e.preventDefault()}});
-window.addEventListener("mousemove",e=>{if(!md)return;px=md.px0+e.clientX-md.x;py=md.py0+e.clientY-md.y;clampZ();applyZ();gMoved=true});
-window.addEventListener("mouseup",()=>{if(md){md=null;setTimeout(()=>{gMoved=false},0)}});
+$(".zi",LB).onclick=()=>zoomMid(1.5);$(".zo",LB).onclick=()=>zoomMid(1/1.5);$(".rz",LB).onclick=()=>resetZ(true);
+document.addEventListener("keydown",e=>{if(!LB.classList.contains("on"))return;if(e.key==="Escape")closeLb();else if(e.key==="ArrowRight"&&sc<=1.01)stepLb(1);else if(e.key==="ArrowLeft"&&sc<=1.01)stepLb(-1);else if(e.key==="+"||e.key==="=")zoomMid(1.5);else if(e.key==="-")zoomMid(1/1.5);else if(e.key==="0")resetZ(true)});
+/* gestures (Pointer Events: one code path for finger, stylus and mouse)
+   1 finger, picture fits  -> swipe to change photo (picture follows the finger)
+   1 finger, zoomed        -> pan in every direction; never changes photo
+   2 fingers               -> pinch zoom + pan; lifting one finger continues as a 1-finger pan
+   double tap              -> zoom in at the tapped point / back to normal */
+const ptrs=new Map();let gs=null,usedPinch=false,moved=false,lastTap={t:0,x:0,y:0};
+const pts=()=>[...ptrs.values()];
+function rebase(){const a=pts();
+  if(a.length>=2){const p=a[0],q=a[1];gs={mode:"pinch",d0:Math.hypot(p.x-q.x,p.y-q.y)||1,s0:sc,px0:px,py0:py,m0:[(p.x+q.x)/2,(p.y+q.y)/2],c0:imgCenter()}}
+  else if(a.length===1){gs={mode:"one",x0:a[0].x,y0:a[0].y,px0:px,py0:py,t0:Date.now()}}
+  else gs=null}
+ST.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  if(!ptrs.size){moved=false;usedPinch=false}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{ST.setPointerCapture(e.pointerId)}catch(_){}
+  if(ptrs.size>=2)usedPinch=true;
+  LI.style.transition="none";rebase()});
+ST.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId)||!gs)return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=pts();
+  if(gs.mode==="pinch"&&a.length>=2){
+    const p=a[0],q=a[1],d=Math.hypot(p.x-q.x,p.y-q.y),m=[(p.x+q.x)/2,(p.y+q.y)/2];
+    const ns=Math.min(MAXZ*1.15,Math.max(MINZ,gs.s0*d/gs.d0)),k=ns/gs.s0,vx=gs.m0[0]-gs.c0[0],vy=gs.m0[1]-gs.c0[1];
+    sc=ns;px=gs.px0+(m[0]-gs.m0[0])+vx*(1-k);py=gs.py0+(m[1]-gs.m0[1])+vy*(1-k);
+    if(sc>1)clampZ(40);else{px=0;py=0}
+    moved=true;applyZ(false);return}
+  if(gs.mode==="one"){
+    const dx=e.clientX-gs.x0,dy=e.clientY-gs.y0;
+    if(Math.abs(dx)>8||Math.abs(dy)>8)moved=true;
+    if(!moved)return;
+    if(sc>1.01){px=gs.px0+dx;py=gs.py0+dy;clampZ(40);applyZ(false)}
+    else if(!usedPinch){px=dx*.9;py=0;applyZ(false)}}
+});
+function endTap(x,y){
+  const now=Date.now();
+  if(now-lastTap.t<350&&Math.hypot(x-lastTap.x,y-lastTap.y)<32){lastTap.t=0;if(sc>1.01)resetZ(true);else zoomAt(TAPZ,x,y,true)}
+  else lastTap={t:now,x,y}}
+function pend(e){
+  if(!ptrs.has(e.pointerId))return;
+  const g0=gs,wasOne=g0&&g0.mode==="one";ptrs.delete(e.pointerId);
+  if(ptrs.size>0){rebase();return}
+  gs=null;
+  if(usedPinch){                                  // pinch finished: settle (bounce back below 1x / above max)
+    if(sc<1.05){resetZ(true)}else{sc=Math.min(MAXZ,sc);clampZ(0);applyZ(true)}
+    usedPinch=false;lastTap.t=0;return}
+  if(!wasOne)return;
+  const dx=e.clientX-g0.x0,dy=e.clientY-g0.y0;
+  if(sc>1.01){if(moved){clampZ(0);applyZ(true)}else if(e.type==="pointerup")endTap(e.clientX,e.clientY);return}
+  if(moved){                                      // picture fits: swipe decides
+    const fast=Date.now()-g0.t0<300&&Math.abs(dx)>35;
+    if(e.type==="pointerup"&&(Math.abs(dx)>70||fast)&&Math.abs(dx)>Math.abs(dy)*1.2){stepLb(dx<0?1:-1)}else{px=0;py=0;applyZ(true)}
+    return}
+  if(e.type==="pointerup")endTap(e.clientX,e.clientY)}
+ST.addEventListener("pointerup",pend);ST.addEventListener("pointercancel",pend);
+ST.addEventListener("lostpointercapture",e=>{if(ptrs.has(e.pointerId)&&!ST.hasPointerCapture(e.pointerId)){/* browser took the pointer away */pend({pointerId:e.pointerId,type:"pointercancel",clientX:0,clientY:0})}});
+/* keep the browser from scrolling / zooming the page under the viewer while fingers are down (also fixes the tap right after a drag) */
+ST.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+/* mouse extras: wheel zoom; click on the dark area around the picture closes (mouse only, never touch) */
+ST.addEventListener("wheel",e=>{e.preventDefault();zoomAt(sc*Math.exp(-Math.max(-300,Math.min(300,e.deltaY))*.002),e.clientX,e.clientY,false)},{passive:false});
+ST.addEventListener("click",e=>{if(e.pointerType!=="mouse"||moved||sc>1.01||e.detail>1)return;const r=LI.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeLb()});
+/* iOS Safari: stop its own pinch-to-zoom of the page while the viewer is open */
+["gesturestart","gesturechange","gestureend"].forEach(n=>LB.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 /* boot */
 function start(d){
   let lang=null;try{lang=localStorage.getItem("sc-lang")}catch(e){}

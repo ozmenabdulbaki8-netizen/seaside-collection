@@ -326,12 +326,12 @@ en:{
  desc:"Villas with private pools on Çalış Beach, Fethiye. Photos, amenities and direct booking requests on WhatsApp."
 }};
 const FEAT={
- pool:{tr:"Özel havuz",en:"Private pool"},jacuzzi:{tr:"Jakuzi (ana yatak odalarından birinde)",en:"Jacuzzi (in one master bedroom)"},
- pets:{tr:"Evcil hayvan (yalnızca bahçe)",en:"Pets (garden only)"},parking:{tr:"Özel otopark",en:"Private parking"},
+ pool:{tr:"Özel havuz",en:"Private pool"},jacuzzi:{tr:"Ana yatak odasında jakuzi",en:"Jacuzzi in the master bedroom"},
+ pets:{tr:"Evcil hayvan yalnızca bahçede (villa içine giremez)",en:"Pets in the garden only (not allowed inside the villa)"},parking:{tr:"Özel otopark",en:"Private parking"},
  bbq:{tr:"Barbekü ve bahçe oturma alanı",en:"Barbecue and garden seating"},seawalk:{tr:"Denize yürüyerek 5 dakika",en:"Sea within a 5-minute walk"},
  ac:{tr:"Her odada klima",en:"A/C in every room"},wifi:{tr:"Wi-Fi",en:"Wi-Fi"},view:{tr:"Doğa manzarası",en:"Nature view"},
- quiet:{tr:"Sakin çevre",en:"Quiet surroundings"},baths:{tr:"Her odanın kendi banyosu",en:"Private bathroom for every room"},
- wc:{tr:"Oturma odasında ayrı tuvalet",en:"Separate toilet off the living room"},tv:{tr:"Ana yatak odasında TV",en:"TV in the master bedroom"}
+ quiet:{tr:"Sakin çevre",en:"Quiet surroundings"},baths:{tr:"Her yatak odasına ait özel WC ve banyo",en:"Private WC and bathroom for every bedroom"},
+ wc:{tr:"Salonda ayrıca ayrı WC",en:"Separate WC in the living room"},tv:{tr:"Ana yatak odasında TV",en:"TV in the master bedroom"}
 };
 const FILTER_FEATS=["pool","jacuzzi","pets","parking","bbq","seawalk"];
 const AREAS={calis:{tr:"Çalış Plajı",en:"Çalış Beach"},olu:{tr:"Ölüdeniz",en:"Ölüdeniz"},gocek:{tr:"Göcek",en:"Göcek"}};
@@ -369,9 +369,9 @@ const ALL_VILLAS=[
  {id:"seaside-villas",real:true,name:"Seaside Villas",area:"calis",
   loc:{tr:"Kargı, Çalış Plajı · Fethiye, Muğla",en:"Kargı, Çalış Beach · Fethiye, Muğla"},
   guests:6,beds:{tr:"2 çift + 2 tek kişilik yatak",en:"2 double + 2 single beds"},price:16000,minNights:3,deposit:5000,
-  feats:["pool","jacuzzi","pets","parking","bbq","seawalk","ac","wifi","view","quiet","baths","wc","tv"],
-  about:{tr:"Kargı Çalış Plajı'nda, denize 5 dakikalık yürüme mesafesinde müstakil bir villa. Özel havuzu, bahçe oturma alanı ve barbekü ile sakin bir tatil sunar. Her odanın kendi banyosu vardır; ana yatak odalarından birinde jakuzi ve TV bulunur, oturma odasında ayrıca ayrı bir tuvalet yer alır.",
-         en:"A detached villa in Kargı, Çalış Beach, a 5-minute walk from the sea. A private pool, garden seating area and barbecue make for a quiet stay. Every room has its own bathroom; one master bedroom has a jacuzzi and TV, and the living room has a separate toilet."}},
+  feats:["pool","jacuzzi","pets","parking","bbq","seawalk","ac","wifi","view","baths","wc","tv"],
+  about:{tr:"Kargı Çalış Plajı'nda, denize 5 dakikalık yürüme mesafesinde müstakil bir villa. Özel havuzu, bahçe oturma alanı ve barbekü bulunur. Her yatak odasının kendi WC ve banyosu vardır; ana yatak odasında jakuzi ve televizyon bulunur, salonda ayrıca ayrı bir WC yer alır.",
+         en:"A detached villa in Kargı, Çalış Beach, a 5-minute walk from the sea. It has a private pool, garden seating area and barbecue. Every bedroom has its own WC and bathroom; the master bedroom has a jacuzzi and a TV, and the living room has a separate WC."}},
  {id:"ornek-olu",real:false,hidden:true,name:{tr:"Örnek Villa A",en:"Sample Villa A"},area:"olu",loc:{tr:"Ölüdeniz, Fethiye",en:"Ölüdeniz, Fethiye"},guests:4,price:null,feats:["pool","seawalk","ac","wifi"],hue:[188,40],
   about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}},
  {id:"ornek-gocek",real:false,hidden:true,name:{tr:"Örnek Villa B",en:"Sample Villa B"},area:"gocek",loc:{tr:"Göcek, Fethiye",en:"Göcek, Fethiye"},guests:8,price:null,feats:["pool","jacuzzi","bbq","parking","ac","wifi"],hue:[205,28],

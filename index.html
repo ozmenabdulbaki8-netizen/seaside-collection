@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://ozmenabdulbaki8-netizen.github.io/seaside-collection/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b44'/%3E%3Cpath d='M8 40c8-8 14 8 24 0s16 8 24 0v16H8z' fill='%23d4602a'/%3E%3Ccircle cx='44' cy='22' r='7' fill='%23f6eedf'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Seaside Collection","description":"Fethiye, Muğla'da villa kiralama. Villa rentals in Fethiye, Muğla.","address":{"@type":"PostalAddress","addressLocality":"Fethiye","addressRegion":"Muğla","addressCountry":"TR"},"telephone":"+905010518763","sameAs":["https://www.instagram.com/villa_mesken"],"priceRange":"16.000 TL+ / gece"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Seaside Collection","description":"Fethiye, Muğla'da villa kiralama. Villa rentals in Fethiye, Muğla.","address":{"@type":"PostalAddress","addressLocality":"Fethiye","addressRegion":"Muğla","addressCountry":"TR"},"telephone":"+905010518763","sameAs":["https://www.instagram.com/villa_mesken"],"priceRange":"7.500 TL+ / gece"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -164,6 +164,12 @@ p{margin:0}
 .cd.mid{background:#cfe6e4}
 .cd.sel{background:var(--ink);color:#fff}.cd.sel .p{color:#cfe6e4}
 .cd:not(:disabled):hover{outline:2px solid var(--sea)}
+.cd.hol:not(.blk):not(.past):not(.sel):not(.mid):not(.np){background:#fde7c8}
+.cd.hol::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#e8862a}
+.cd{position:relative}
+.cd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lg.hol{background:#fde7c8;border:1px solid #e8862a}
+.cal-hol{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;color:var(--ink);display:grid;gap:4px}.cal-hol li{padding-left:14px;position:relative}.cal-hol li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:#e8862a}
 .cal-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
 .cal-leg span{display:inline-flex;align-items:center;gap:6px}
 .lg{display:inline-block;width:14px;height:14px;border-radius:4px}.lg.ok{background:var(--mist)}.lg.blk{background:#f1dfd8}.lg.np{border:1px dashed var(--muted)}
@@ -254,7 +260,7 @@ tr:{
  demoChip:"ÖRNEK – gerçek ilan değil",demoNote:"Bu bir örnek ilan taslağıdır. Bilgiler gösterim amaçlıdır; gerçek bir villa değildir.",
  noPrice:"Fiyat eklenecek",from:"Gecelik",fromSfx:"TL'den",night:"gece",persons:"kişi",
  crumbHome:"Ana sayfa",
- bTitle:"Rezervasyon talebi",calLoading:"Müsaitlik takvimi yükleniyor…",calErr:"Müsaitlik takvimi şu an yüklenemedi. Tarihleri seçip talebi gönderin; müsaitlik ve fiyat WhatsApp üzerinden teyit edilir.",calPrev:"Önceki ay",calNext:"Sonraki ay",calClear:"Tarihleri temizle",calPickIn:"Giriş tarihini seçin.",calPickOut:n=>"Çıkış tarihini seçin (en az "+n+" gece).",calIn:"Giriş",calOut:"Çıkış",calNights:"gece",calTotal:"Tahmini toplam",calTotalNote:"Gecelik fiyatların toplamıdır; depozito hariçtir. Bilgi amaçlıdır, müsaitlik WhatsApp üzerinden teyit edilir.",calRange:"Seçtiğiniz aralıkta dolu veya fiyatı girilmemiş bir gece var.",calMinMsg:n=>"Minimum konaklama "+n+" gecedir.",calGone:"Seçtiğiniz tarihler artık müsait değil, lütfen yeniden seçin.",calLegAvail:"Müsait (gecelik fiyat, TL)",calLegBlk:"Dolu",calLegNp:"Fiyat için WhatsApp'tan sorun",bFrom:"Sezon içi gecelik",bMin:"Minimum konaklama:",bDep:"Depozito:",
+ bTitle:"Rezervasyon talebi",calLoading:"Müsaitlik takvimi yükleniyor…",calErr:"Müsaitlik takvimi şu an yüklenemedi. Tarihleri seçip talebi gönderin; müsaitlik ve fiyat WhatsApp üzerinden teyit edilir.",calPrev:"Önceki ay",calNext:"Sonraki ay",calClear:"Tarihleri temizle",calPickIn:"Giriş tarihini seçin.",calPickOut:n=>"Çıkış tarihini seçin (en az "+n+" gece).",calIn:"Giriş",calOut:"Çıkış",calNights:"gece",calTotal:"Tahmini toplam",calTotalNote:"Gecelik fiyatların toplamıdır; depozito hariçtir. Bilgi amaçlıdır, müsaitlik WhatsApp üzerinden teyit edilir.",calRange:"Seçtiğiniz aralıkta dolu veya fiyatı girilmemiş bir gece var.",calMinMsg:n=>"Minimum konaklama "+n+" gecedir.",calGone:"Seçtiğiniz tarihler artık müsait değil, lütfen yeniden seçin.",calLegAvail:"Müsait (gecelik fiyat, TL)",calLegBlk:"Dolu",calLegNp:"Fiyat için WhatsApp'tan sorun",calLegHol:"Resmî tatil / özel gün",bFrom:"Gecelik fiyatlar",bFromBig:n=>n+" TL'den",priceLine:(n,m,mn)=>`Gecelik <strong>${n} TL'den</strong> başlayan fiyatlar (sezona ve tarihe göre değişir) · ${m} ${mn} gece`,bMin:"Minimum konaklama:",bDep:"Depozito:",
  bDepD:"Kurallara uyulması ve hasar bulunmaması halinde çıkışta iade edilir.",
  bIn:"Giriş",bOut:"Çıkış",bGuests:"Kişi sayısı",bName:"Adınız",bNote:"Notunuz (isteğe bağlı)",
  bSend:"WhatsApp'ta talebi gönder",
@@ -303,7 +309,7 @@ en:{
  demoChip:"SAMPLE – not a real listing",demoNote:"This is a sample listing draft. Details are for demonstration and it is not a real villa.",
  noPrice:"Price to be added",from:"From",fromSfx:"TL / night",night:"nights",persons:"guests",
  crumbHome:"Home",
- bTitle:"Booking request",calLoading:"Loading availability calendar…",calErr:"The availability calendar could not be loaded right now. Choose your dates and send the request; availability and price are confirmed over WhatsApp.",calPrev:"Previous month",calNext:"Next month",calClear:"Clear dates",calPickIn:"Choose your check-in date.",calPickOut:n=>"Choose your check-out date (at least "+n+" nights).",calIn:"Check-in",calOut:"Check-out",calNights:"nights",calTotal:"Estimated total",calTotalNote:"Sum of the nightly prices, deposit not included. For information only; availability is confirmed over WhatsApp.",calRange:"There is a booked night or a night without a price in the chosen range.",calMinMsg:n=>"Minimum stay is "+n+" nights.",calGone:"Your chosen dates are no longer available, please choose again.",calLegAvail:"Available (price per night, TL)",calLegBlk:"Booked",calLegNp:"Ask for the price on WhatsApp",bFrom:"In-season, per night",bMin:"Minimum stay:",bDep:"Deposit:",
+ bTitle:"Booking request",calLoading:"Loading availability calendar…",calErr:"The availability calendar could not be loaded right now. Choose your dates and send the request; availability and price are confirmed over WhatsApp.",calPrev:"Previous month",calNext:"Next month",calClear:"Clear dates",calPickIn:"Choose your check-in date.",calPickOut:n=>"Choose your check-out date (at least "+n+" nights).",calIn:"Check-in",calOut:"Check-out",calNights:"nights",calTotal:"Estimated total",calTotalNote:"Sum of the nightly prices, deposit not included. For information only; availability is confirmed over WhatsApp.",calRange:"There is a booked night or a night without a price in the chosen range.",calMinMsg:n=>"Minimum stay is "+n+" nights.",calGone:"Your chosen dates are no longer available, please choose again.",calLegAvail:"Available (price per night, TL)",calLegBlk:"Booked",calLegNp:"Ask for the price on WhatsApp",calLegHol:"Public holiday / special day",bFrom:"Nightly prices from",bFromBig:n=>n+" TL",priceLine:(n,m,mn)=>`Nightly prices from <strong>${n} TL</strong> (vary by season and date) · ${m} ${mn} nights`,bMin:"Minimum stay:",bDep:"Deposit:",
  bDepD:"Refunded at check-out if the house rules were followed and nothing is damaged.",
  bIn:"Check-in",bOut:"Check-out",bGuests:"Guests",bName:"Your name",bNote:"Your note (optional)",
  bSend:"Send request on WhatsApp",
@@ -363,7 +369,7 @@ const IMG=[
 const ALL_VILLAS=[
  {id:"seaside-villas",real:true,name:"Seaside Villas",area:"calis",
   loc:{tr:"Kargı, Çalış Plajı · Fethiye, Muğla",en:"Kargı, Çalış Beach · Fethiye, Muğla"},
-  guests:6,beds:{tr:"2 çift + 2 tek kişilik yatak",en:"2 double + 2 single beds"},price:16000,minNights:3,deposit:5000,
+  guests:6,beds:{tr:"2 çift + 2 tek kişilik yatak",en:"2 double + 2 single beds"},price:7500,minNights:3,deposit:5000,
   feats:["pool","jacuzzi","pets","parking","bbq","seawalk","ac","wifi","view","baths","wc","tv"],
   about:{tr:"Kargı Çalış Plajı'nda, denize 5 dakikalık yürüme mesafesinde müstakil bir villa. Özel havuzu, bahçe oturma alanı ve barbekü bulunur. Her yatak odasının kendi WC ve banyosu vardır; ana yatak odasında jakuzi ve televizyon bulunur, salonda ayrıca ayrı bir WC yer alır.",
          en:"A detached villa in Kargı, Çalış Beach, a 5-minute walk from the sea. It has a private pool, garden seating area and barbecue. Every bedroom has its own WC and bathroom; the master bedroom has a jacuzzi and a TV, and the living room has a separate WC."}},
@@ -399,7 +405,7 @@ function art(v){
   const [h,s]=v.hue;
   return `<svg viewBox="0 0 400 300" role="img" aria-label="${S.lang==="tr"?"Fotoğraf eklenecek":"Photo to be added"}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${v.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 55% 82%)"/><stop offset="1" stop-color="hsl(${h} ${s+10}% 62%)"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${v.id})"/><circle cx="310" cy="80" r="30" fill="hsl(34 85% 70%)"/><path d="M0 190c40-16 80 16 120 0s80-16 120 0 80 16 160 0v110H0Z" fill="hsl(${h} 60% 40%)" opacity=".55"/><path d="M0 225c50-16 90 14 140 0s90-14 140 0 80 12 120 0v75H0Z" fill="hsl(${h} 65% 28%)" opacity=".7"/><text x="200" y="150" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#0d3b44">${S.lang==="tr"?"Fotoğraf eklenecek":"Photo to be added"}</text></svg>`;
 }
-function priceTxt(v){return v.price?`<span class="price"><small>${t("from")}</small> ${money(v.price)} ${S.lang==="tr"?"TL'den":"TL"}${S.lang==="tr"?"":" / night"}</span>`:`<span class="price"><small>${t("noPrice")}</small></span>`}
+function priceTxt(v){return v.price?(S.lang==="tr"?`<span class="price"><small>Gecelik</small> ${money(v.price)} TL'den başlayan fiyatlar</span>`:`<span class="price"><small>Prices from</small> ${money(v.price)} TL / night</span>`):`<span class="price"><small>${t("noPrice")}</small></span>`}
 function card(v){
   const img=v.real?`<img src="${IMG[0].src}" alt="${tl(IMG[0])}" loading="lazy" width="464" height="832">`:art(v);
   return `<a class="card" href="#villa-${v.id}"><div class="ph">${img}${v.real?"":`<span class="chip demo">${t("demoChip")}</span>`}</div><div class="body"><h3>${nm(v)}</h3><div class="loc">${tl(v.loc)}</div><div class="facts"><span class="chip">${v.guests} ${t("persons")}</span>${v.feats.includes("pool")?`<span class="chip">${tl(FEAT.pool)}</span>`:""}${v.feats.includes("seawalk")?`<span class="chip">${S.lang==="tr"?"Denize yakın":"Near the sea"}</span>`:""}</div>${priceTxt(v)}</div></a>`;
@@ -437,7 +443,7 @@ function vDetail(v){
   const real=v.real;
   const gal=real?`<div class="mosaic">${IMG.slice(0,5).map((m,i)=>`<button type="button" data-lb="${i}" aria-label="${LBT[S.lang].enlarge}: ${tl(m)}"><img src="${m.src}" alt="${tl(m)}"${i?` loading="lazy"`:""}>${i===4?`<span class="more">${t("allPhotos")} (${IMG.length})</span>`:""}<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/></svg></span></button>`).join("")}</div>`:`<div style="border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-height:420px">${art(v)}</div>`;
   const book=real?`<aside class="book" aria-labelledby="bk-t"><h3 id="bk-t">${t("bTitle")}</h3>
-   <div><div class="note">${t("bFrom")}</div><div class="big">${money(v.price)} TL</div></div>
+   <div><div class="note">${t("bFrom")}</div><div class="big">${t("bFromBig")(money(v.price))}</div></div>
    <p class="note">${t("bMin")} ${v.minNights} ${t("night")} · ${t("bDep")} ${money(v.deposit)} TL</p>
    <form id="rq" novalidate><div id="calbox" class="calbox"></div>
    <p class="note" style="margin-top:8px">${t("bAvail")}</p><div class="fld" style="margin-top:12px"><label for="r-g">${t("bGuests")}</label><select id="r-g">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${S.stay.guests===n?" selected":""}>${n}</option>`).join("")}</select></div>
@@ -454,7 +460,7 @@ function vDetail(v){
    <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("feats")}</h2><ul class="feat">${v.feats.map(k=>`<li>${ic(k)}<span>${tl(FEAT[k])}</span></li>`).join("")}</ul></section>
    ${real?`<section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("locT")}</h2><ul class="rules"><li>${t("distSea")}</li><li>${t("distMkt")}</li><li>${t("distCity")}</li></ul><p><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Çalış Plajı Fethiye")}" target="_blank" rel="noopener">${t("mapBtn")}</a></p></section>
    <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("rulesT")}</h2><ul class="rules"><li>${t("rule1")}</li><li>${t("rule2")}</li><li>${t("rule3")}</li></ul></section>
-   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("priceT")}</h2><p>${t("bFrom")}: <strong>${money(v.price)} TL</strong> · ${t("bMin")} ${v.minNights} ${t("night")}</p><p>${t("bDep")} ${money(v.deposit)} TL. ${t("bDepD")}</p></section>
+   <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("priceT")}</h2><p>${t("priceLine")(money(v.price),t("bMin"),v.minNights)}</p><p>${t("bDep")} ${money(v.deposit)} TL. ${t("bDepD")}</p></section>
    <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("videoT")}</h2><div class="vid"><video controls muted playsinline preload="metadata" poster="${IMG[9].src}"><source src="hero.mp4" type="video/mp4"></video></div></section>`:""}
    <section class="block"><h2 style="font-size:clamp(28px,4vw,38px)">${t("revT")}</h2>${reviewsBlock(v.id)}</section>
   </div>${book}</div></div><div style="height:56px"></div>`;
@@ -493,6 +499,20 @@ const WD={tr:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],en:["Mon","Tue","Wed",
 const calCols=()=>(window.matchMedia&&matchMedia("(min-width:720px) and (max-width:959px)").matches)?2:1;
 const calMin=()=>+CAL.settings.minNights>0?+CAL.settings.minNights:VILLAS[0].minNights;
 const calSame=()=>CAL.settings.sameDay===true;
+/* 2027 public holidays (source: Diyanet 2027 resmi tatil listesi). Display only: no effect on prices, availability, booked days or rules. */
+const HOL={
+ "2027-05-01":[{tr:"Emek ve Dayanışma Günü",en:"Labour and Solidarity Day"}],
+ "2027-05-15":[{tr:"Kurban Bayramı arifesi",en:"Eve of Eid al-Adha (Kurban Bayramı)"}],
+ "2027-05-16":[{tr:"Kurban Bayramı",en:"Eid al-Adha (Kurban Bayramı)"}],
+ "2027-05-17":[{tr:"Kurban Bayramı",en:"Eid al-Adha (Kurban Bayramı)"}],
+ "2027-05-18":[{tr:"Kurban Bayramı",en:"Eid al-Adha (Kurban Bayramı)"}],
+ "2027-05-19":[{tr:"Kurban Bayramı",en:"Eid al-Adha (Kurban Bayramı)"},{tr:"Atatürk'ü Anma, Gençlik ve Spor Bayramı",en:"Commemoration of Atatürk, Youth and Sports Day"}],
+ "2027-07-15":[{tr:"Demokrasi ve Millî Birlik Günü",en:"Democracy and National Unity Day"}],
+ "2027-08-30":[{tr:"Zafer Bayramı",en:"Victory Day"}],
+ "2027-10-28":[{tr:"Cumhuriyet Bayramı arifesi",en:"Eve of Republic Day"}],
+ "2027-10-29":[{tr:"Cumhuriyet Bayramı",en:"Republic Day"}]
+};
+const holTxt=d=>(HOL[d]||[]).map(x=>x[S.lang]).join(" · ");
 function calHorizon(){const n=+CAL.settings.bookingMonths;if(!(n>0))return"";const p=SC.parse(today()),e=SC.addMonths(p.y,p.m,n);return SC.ymdOf(e.y,e.m,Math.min(p.d,SC.dim(e.y,e.m)))}
 function calInfo(d){const p=SC.parse(d),mo=CAL.months[SC.ymOf(p.y,p.m)],x=mo&&mo.days&&mo.days[SC.pad(p.d)];return x||null}
 function calNight(d){if(d<today())return false;const h=calHorizon();if(h&&d>h)return false;const i=calInfo(d);return !!(i&&i.p>0&&!i.b)}
@@ -546,7 +566,8 @@ function calDay(date,d){
   let cls="cd";if(past)cls+=" past";else if(i&&i.b)cls+=" blk";else if(!(i&&i.p>0))cls+=" np";
   if(sel)cls+=" sel";else if(mid)cls+=" mid";
   const sub=(!past&&i&&i.p>0&&!i.b)?`<span class="p">${money(i.p)}</span>`:"";
-  return `<button type="button" class="${cls}" data-d="${date}"${(click||sel)?"":" disabled"}${sel?' aria-pressed="true"':""}><span class="n">${d}</span>${sub}</button>`;
+  const ht=HOL[date]?holTxt(date):"";if(ht)cls+=" hol";
+  return `<button type="button" class="${cls}" data-d="${date}"${ht?` title="${ht.replace(/"/g,"&quot;")}"`:""}${(click||sel)?"":" disabled"}${sel?' aria-pressed="true"':""}><span class="n">${d}</span>${sub}${ht?`<span class="sr">${ht}</span>`:""}</button>`;
 }
 function calMonth(y,m){
   const off=(SC.dow(SC.ymdOf(y,m,1))+6)%7,n=SC.dim(y,m);
@@ -577,10 +598,13 @@ function calPaint(){
     const n=SC.diffDays(a,b);
     sum=`<div class="cal-sum"><div><small>${t("calIn")}</small><strong>${calFmt(a)}</strong></div><div><small>${t("calOut")}</small><strong>${calFmt(b)}</strong></div><div><small>${n} ${t("calNights")}</small><strong class="tot">${money(calTotal(a,b))} TL</strong></div></div><p class="note">${t("calTotalNote")}</p>`;
   }
+  let holList="";
+  {const rows=[];for(let i=0;i<cols;i++){const e=SC.addMonths(CAL.first.y,CAL.first.m,i);for(let d=1;d<=SC.dim(e.y,e.m);d++){const k=SC.ymdOf(e.y,e.m,d);if(HOL[k])rows.push(`<li><b>${d} ${MON[S.lang][e.m-1]}</b> · ${holTxt(k)}</li>`)}}
+   if(rows.length)holList=`<ul class="cal-hol">${rows.join("")}</ul>`}
   const clear=(a||b)?`<button type="button" class="linkbtn" data-cal="clear">${t("calClear")}</button>`:"";
   box.innerHTML=`<div class="cal-h"><button type="button" class="cal-nav" data-cal="prev"${canPrev?"":" disabled"} aria-label="${t("calPrev")}">‹</button><div class="cal-hint${bad?" bad":""}" role="status">${hint}</div><button type="button" class="cal-nav" data-cal="next"${canNext?"":" disabled"} aria-label="${t("calNext")}">›</button></div>
   <div class="cal-ms${CAL.busy?" busy":""}" style="grid-template-columns:repeat(${cols},1fr)">${months}</div>
-  <div class="cal-leg"><span><i class="lg ok"></i>${t("calLegAvail")}</span><span><i class="lg blk"></i>${t("calLegBlk")}</span><span><i class="lg np"></i>${t("calLegNp")}</span></div>${sum}${clear}${hid}`;
+  <div class="cal-leg"><span><i class="lg ok"></i>${t("calLegAvail")}</span><span><i class="lg blk"></i>${t("calLegBlk")}</span><span><i class="lg np"></i>${t("calLegNp")}</span><span><i class="lg hol"></i>${t("calLegHol")}</span></div>${holList}${sum}${clear}${hid}`;
 }
 setInterval(()=>{if(!document.hidden&&$("#calbox")&&CAL.first)calLoad()},120000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&Date.now()-CAL.loadedAt>60000)calLoad()});

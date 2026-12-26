@@ -39,6 +39,11 @@ button:disabled{opacity:.45;cursor:default}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:4px;text-align:left;vertical-align:bottom}
 .small{font-size:13px;color:var(--muted)}
+.vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff3e6;border:2px solid var(--orange);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:16px}
+.vbar b{font-size:18px}
+.vbar select{width:auto;min-width:130px;font-weight:600}
+.vbar.vd{background:#e6f3f5;border-color:var(--sea)}
+.vn{color:var(--orange)}
 </style>
 </head>
 <body>
@@ -55,6 +60,7 @@ td,th{padding:4px;text-align:left;vertical-align:bottom}
 </section>
 
 <section id="app" class="hide">
+  <div id="vbar" class="vbar"><label for="villaSel" style="margin:0;color:var(--ink)">Villa:</label><select id="villaSel" aria-label="Villa seçimi"><option value="seaside-villas">E Blok</option><option value="d-blok">D Blok</option></select><span>Şu an düzenlenen: <b id="vname">E Blok</b> <span class="small" id="vpath"></span></span></div>
   <div id="gmsg" class="msg hide"></div>
   <div class="tabs" id="tabs">
     <button data-t="cal" class="on" type="button">Takvim</button>
@@ -86,7 +92,7 @@ td,th{padding:4px;text-align:left;vertical-align:bottom}
   </div>
 
   <div id="t-rules" class="card hide">
-    <h2 style="margin-top:0">Fiyat kuralları</h2>
+    <h2 style="margin-top:0">Fiyat kuralları · <span class="vn vnl">E Blok</span></h2>
     <p class="small">Öncelik: elle girilen gün fiyatı &gt; özel gün &gt; tarih aralığı/sezon &gt; hafta sonu &gt; temel fiyat. Boş bırakılan fiyat kullanılmaz; uydurma fiyat yazılmaz. Aynı seviyede farklı fiyatlı çakışma kaydedilmez.</p>
     <div class="row"><div><label for="bp">Temel gecelik fiyat (TL)</label><input id="bp" type="number" min="1"></div>
     <div><label for="wp">Hafta sonu gecelik fiyat (TL)</label><input id="wp" type="number" min="1"></div>
@@ -101,7 +107,7 @@ td,th{padding:4px;text-align:left;vertical-align:bottom}
   </div>
 
   <div id="t-set" class="card hide">
-    <h2 style="margin-top:0">Ayarlar</h2>
+    <h2 style="margin-top:0">Ayarlar · <span class="vn vnl">E Blok</span></h2>
     <p class="small">Boş bırakılan alan müşteri sitesinde varsayılan davranışı kullanır (en az 3 gece, takvim ileri aylara açık, giriş/çıkış saati sitedeki yazı).</p>
     <div class="row"><div><label for="sm">En az gece</label><input id="sm" type="number" min="1" max="60"></div>
     <div><label for="sb">Takvim kaç ay ilerisine açık</label><input id="sb" type="number" min="1" max="36"></div>
@@ -113,8 +119,8 @@ td,th{padding:4px;text-align:left;vertical-align:bottom}
   </div>
 
   <div id="t-bak" class="card hide">
-    <h2 style="margin-top:0">Yedek</h2>
-    <p class="small">Yedek: ayarlar, fiyat kuralları ve tüm ay kayıtları tek JSON dosyası olarak indirilir. Otomatik Firestore yedeği ücretli plan gerektirir; bu yüzden düzenli olarak elle indirin.</p>
+    <h2 style="margin-top:0">Yedek · <span class="vn vnl">E Blok</span></h2>
+    <p class="small">Yedek yalnızca seçili villanın verisini içerir ve yalnızca aynı villaya geri yüklenir (E Blok yedeği D Blok'a, D Blok yedeği E Blok'a yüklenemez). Yedek: ayarlar, fiyat kuralları ve tüm ay kayıtları tek JSON dosyası olarak indirilir. Otomatik Firestore yedeği ücretli plan gerektirir; bu yüzden düzenli olarak elle indirin.</p>
     <button id="dl" type="button" class="pri">Yedeği indir</button>
     <h3>Yedekten geri yükle</h3>
     <input type="file" id="rf2" accept=".json,application/json">
@@ -130,7 +136,12 @@ td,th{padding:4px;text-align:left;vertical-align:bottom}
 "use strict";
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const FB=window.SEASIDE_FB, VILLA=SC.VILLA_ID;
+const FB=window.SEASIDE_FB;
+/* iki villa: E Blok = mevcut kimlik (seaside-villas), D Blok = d-blok. Yeni villa eklemek için yalnızca bu liste. */
+const VILLAS=[{id:SC.VILLA_ID,name:"E Blok",slug:"e-blok"},{id:"d-blok",name:"D Blok",slug:"d-blok"}];
+const vinfo=id=>VILLAS.find(v=>v.id===id);
+let VILLA=VILLAS[0].id, EPOCH=0, BUSY=0;
+const vname=()=>vinfo(VILLA).name;
 const MONTHS=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>Number(n).toLocaleString("tr-TR");
@@ -191,13 +202,19 @@ async function resume(){
 }
 function logout(){
   AUTH=null;try{sessionStorage.removeItem("sc_rt")}catch(e){}
-  STAGE={};SERVER={};SEL.clear();show($("#app"),false);show($("#who"),false);show($("#login"),true);$("#pw").value="";
+  STAGE={};SERVER={};SEL.clear();restoreData=null;EPOCH++;RULES=null;SETTINGS={};VILLA=VILLAS[0].id;paintVilla();
+  show($("#app"),false);show($("#who"),false);show($("#login"),true);$("#pw").value="";
 }
 
 /* ---------- helpers ---------- */
 const ymKey=(y,m)=>SC.ymOf(y,m);
 async function loadMonth(ym){
-  if(!SERVER[ym]){const d=await SC.getMonth(VILLA,ym,await tok());SERVER[ym]=JSON.parse(JSON.stringify(d.days||{}))}
+  const V=VILLA,ep=EPOCH;
+  if(!SERVER[ym]){
+    const d=await SC.getMonth(V,ym,await tok());
+    if(ep!==EPOCH||V!==VILLA)throw new Error("STALE"); // villa değişti: eski villanın verisi yeni villaya yazılmaz
+    SERVER[ym]=JSON.parse(JSON.stringify(d.days||{}));
+  }
   if(!STAGE[ym])STAGE[ym]=JSON.parse(JSON.stringify(SERVER[ym]));
 }
 const same=(a,b)=>JSON.stringify(SC.cleanDays(a))===JSON.stringify(SC.cleanDays(b));
@@ -220,7 +237,7 @@ function dayDirty(date){
 async function paintCal(){
   const ym=ymKey(VIEW.y,VIEW.m);
   $("#mt").textContent=MONTHS[VIEW.m-1]+" "+VIEW.y;
-  try{await loadMonth(ym)}catch(e){gmsg("Ay verisi okunamadı: "+(e.status===403?"yetki yok":"bağlantı hatası")+". Boş görünen takvime güvenmeyin; sayfayı yenileyin.","err");$("#grid").innerHTML="";return}
+  try{await loadMonth(ym)}catch(e){if(e&&e.message==="STALE")return;gmsg("Ay verisi okunamadı: "+(e.status===403?"yetki yok":"bağlantı hatası")+". Boş görünen takvime güvenmeyin; sayfayı yenileyin.","err");$("#grid").innerHTML="";return}
   const days=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
   let h=days.map(d=>`<div class="w">${d}</div>`).join("");
   const off=(SC.dow(SC.ymdOf(VIEW.y,VIEW.m,1))+6)%7;
@@ -247,15 +264,19 @@ function nav(dir){const e=SC.addMonths(VIEW.y,VIEW.m,dir);VIEW={y:e.y,m:e.m};pai
 
 async function saveMonths(){
   const list=dirtyMonths();if(!list.length)return;
-  $("#save").disabled=true;gmsg("Kaydediliyor…","info");
+  const V=VILLA,N=vname();
+  busy(1);
+  try{
+  $("#save").disabled=true;gmsg(N+": kaydediliyor…","info");
   const done=[],failed=[];
   for(const ym of list){
-    try{await SC.putMonth(VILLA,ym,STAGE[ym],await tok());SERVER[ym]=JSON.parse(JSON.stringify(SC.cleanDays(STAGE[ym])));STAGE[ym]=JSON.parse(JSON.stringify(SERVER[ym]));done.push(ym)}
+    try{if(V!==VILLA)throw new Error("VILLA");await SC.putMonth(V,ym,STAGE[ym],await tok());SERVER[ym]=JSON.parse(JSON.stringify(SC.cleanDays(STAGE[ym])));STAGE[ym]=JSON.parse(JSON.stringify(SERVER[ym]));done.push(ym)}
     catch(e){failed.push(ym)}
   }
   await paintCal();
-  if(failed.length)gmsg("Kaydedilemeyen aylar: "+failed.join(", ")+". Kaydedilenler: "+(done.join(", ")||"yok")+". Değişiklikleriniz ekranda duruyor, tekrar deneyin.","err");
-  else gmsg("Kaydedildi: "+done.join(", ")+".","ok");
+  if(failed.length)gmsg(N+": kaydedilemeyen aylar: "+failed.join(", ")+". Kaydedilenler: "+(done.join(", ")||"yok")+". Değişiklikleriniz ekranda duruyor, tekrar deneyin.","err");
+  else gmsg(N+": kaydedildi: "+done.join(", ")+".","ok");
+  }finally{busy(-1)}
 }
 
 /* ---------- rules tab ---------- */
@@ -280,25 +301,32 @@ async function saveRules(){
   const r=readRules(),errs=SC.validateRules(r);
   if(r.weekendPrice>0&&!r.weekendDays.length)errs.push("Hafta sonu fiyatı için en az bir gün seçin.");
   if(errs.length){msg($("#rmsg"),errs.join("\n"),"err");$("#rmsg").style.whiteSpace="pre-line";return}
-  try{await SC.setDoc("villas/"+VILLA+"/config/pricing",r,await tok());RULES=r;msg($("#rmsg"),"Fiyat kuralları kaydedildi.","ok")}
+  const V=VILLA;busy(1);
+  try{await SC.setDoc("villas/"+V+"/config/pricing",r,await tok());RULES=r;msg($("#rmsg"),"Fiyat kuralları kaydedildi.","ok")}
   catch(e){msg($("#rmsg"),"Kaydedilemedi ("+(e.status===403?"yetki yok":"bağlantı hatası")+"). Girdiğiniz değerler ekranda duruyor.","err")}
+  finally{busy(-1)}
 }
 async function applyRules(){
+  busy(1);
+  try{await applyRulesInner(VILLA)}finally{busy(-1)}
+}
+async function applyRulesInner(V){
   const f=$("#af").value,t=$("#at").value;
   if(!/^\d{4}-\d{2}$/.test(f)||!/^\d{4}-\d{2}$/.test(t)||f>t){msg($("#rmsg"),"İlk ve son ayı doğru seçin (ilk ay son aydan sonra olamaz).","err");return}
   const r=readRules(),errs=SC.validateRules(r);
   if(errs.length){msg($("#rmsg"),"Önce kural hatalarını düzeltin ve kaydedin:\n"+errs.join("\n"),"err");$("#rmsg").style.whiteSpace="pre-line";return}
-  if(JSON.stringify(r)!==JSON.stringify(RULES)){msg($("#rmsg"),"Önce kuralları kaydedin, sonra uygulayın.","err");return}
+  if(!(r.basePrice>0||r.weekendPrice>0||(r.seasons||[]).length||(r.specialDays||[]).length)){msg($("#rmsg"),vinfo(V).name+" için kayıtlı fiyat kuralı yok; hiçbir şey uygulanmadı (boş kural mevcut fiyatları silerdi). Önce kuralları girip kaydedin.","err");return}
+  if(JSON.stringify(canonRules(r))!==JSON.stringify(canonRules(RULES||{}))){msg($("#rmsg"),"Kaydedilmemiş kural değişikliği var. Önce \"Kuralları kaydet\", sonra uygulayın.","err");return}
   if(dirtyMonths().length){msg($("#rmsg"),"Takvimde kaydedilmemiş değişiklik var. Önce kaydedin ya da vazgeçin.","err");return}
   const ms=[];let cur=SC.parse(f+"-01");const end=SC.parse(t+"-01");
   while(cur.y*12+cur.m<=end.y*12+end.m){ms.push(SC.ymOf(cur.y,cur.m));const e=SC.addMonths(cur.y,cur.m,1);cur={y:e.y,m:e.m,d:1}}
   if(ms.length>24){msg($("#rmsg"),"En fazla 24 ay birden uygulanabilir.","err");return}
-  if(!confirm(ms.length+" ay ("+ms[0]+" – "+ms[ms.length-1]+") için hesaplanan fiyatlar yazılacak. Elle girilmiş fiyatlar ve dolu günler korunur. Devam edilsin mi?"))return;
+  if(!confirm(vinfo(V).name+" için "+ms.length+" ay ("+ms[0]+" – "+ms[ms.length-1]+") için hesaplanan fiyatlar yazılacak. Elle girilmiş fiyatlar ve dolu günler korunur. Devam edilsin mi?"))return;
   let changed=0,conflicts=[],skipped=0;
   const plan={};
   try{
     for(const ym of ms){
-      const mo=await SC.getMonth(VILLA,ym,await tok()),days=JSON.parse(JSON.stringify(mo.days||{})),p=SC.parse(ym+"-01");
+      const mo=await SC.getMonth(V,ym,await tok()),days=JSON.parse(JSON.stringify(mo.days||{})),p=SC.parse(ym+"-01");
       for(let d=1;d<=SC.dim(p.y,p.m);d++){
         const k=SC.pad(d),date=SC.ymdOf(p.y,p.m,d),cur=days[k]||{p:null,b:false,m:false};
         if(cur.m){skipped++;continue}
@@ -311,8 +339,8 @@ async function applyRules(){
     }
   }catch(e){msg($("#rmsg"),"Mevcut veriler okunamadı, hiçbir şey yazılmadı.","err");return}
   if(conflicts.length){msg($("#rmsg"),"Çakışma nedeniyle işlem iptal edildi, hiçbir şey yazılmadı: "+conflicts.slice(0,10).join(", ")+(conflicts.length>10?" …":""),"err");return}
-  try{for(const ym of ms){await SC.putMonth(VILLA,ym,plan[ym],await tok());SERVER[ym]=JSON.parse(JSON.stringify(SC.cleanDays(plan[ym])));STAGE[ym]=JSON.parse(JSON.stringify(SERVER[ym]))}
-    msg($("#rmsg"),"Uygulandı: "+changed+" gün güncellendi, "+skipped+" elle girilmiş gün korundu.","ok");paintCal()}
+  try{for(const ym of ms){if(V!==VILLA)throw new Error("VILLA");await SC.putMonth(V,ym,plan[ym],await tok());SERVER[ym]=JSON.parse(JSON.stringify(SC.cleanDays(plan[ym])));STAGE[ym]=JSON.parse(JSON.stringify(SERVER[ym]))}
+    msg($("#rmsg"),"Uygulandı ("+vinfo(V).name+"): "+changed+" gün güncellendi, "+skipped+" elle girilmiş gün korundu.","ok");paintCal()}
   catch(e){msg($("#rmsg"),"Yazma sırasında hata oluştu; bazı aylar yazılmış olabilir. Takvim sekmesinden kontrol edip tekrar uygulayın.","err")}
 }
 
@@ -332,30 +360,34 @@ async function saveSettings(){
   if(co&&!/^\d{1,2}:\d{2}$/.test(co))bad.push("Çıkış saati SS:DD biçiminde olmalı.");
   if(bad.length){msg($("#smsg"),bad.join("\n"),"err");$("#smsg").style.whiteSpace="pre-line";return}
   const s={minNights:mn,bookingMonths:bm,checkIn:ci||null,checkOut:co||null,sameDay:$("#ss").checked};
-  try{await SC.setDoc("villas/"+VILLA+"/months/_settings",s,await tok());SETTINGS=s;msg($("#smsg"),"Ayarlar kaydedildi.","ok")}
+  const V=VILLA;busy(1);
+  try{await SC.setDoc("villas/"+V+"/months/_settings",s,await tok());SETTINGS=s;msg($("#smsg"),"Ayarlar kaydedildi ("+vinfo(V).name+").","ok")}
   catch(e){msg($("#smsg"),"Kaydedilemedi ("+(e.status===403?"yetki yok":"bağlantı hatası")+").","err")}
+  finally{busy(-1)}
 }
 
 /* ---------- backup ---------- */
 async function collect(){
-  const t=await tok();
-  const pricing=await SC.getDoc("villas/"+VILLA+"/config/pricing",t);
-  const all=await SC.listDocs("villas/"+VILLA+"/months",t);
+  const V=VILLA,t=await tok();
+  const pricing=await SC.getDoc("villas/"+V+"/config/pricing",t);
+  const all=await SC.listDocs("villas/"+V+"/months",t);
   const settings=(all.find(x=>x.id==="_settings")||{}).data||{};
   const months={};all.forEach(x=>{if(x.id!=="_settings")months[x.id]=x.data});
-  return{kind:"seaside-backup",version:1,villa:VILLA,created:new Date().toISOString(),pricing:pricing,settings:settings,months:months};
+  return{kind:"seaside-backup",version:1,villa:V,villaName:vinfo(V).name,created:new Date().toISOString(),pricing:pricing,settings:settings,months:months};
 }
 function download(obj,name){
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 async function doBackup(){
-  try{const b=await collect();download(b,"seaside-yedek-"+SC.localToday()+".json");msg($("#bmsg"),"Yedek indirildi ("+Object.keys(b.months).length+" ay).","ok");return true}
+  busy(1);
+  try{const b=await collect();download(b,"seaside-yedek-"+vinfo(b.villa).slug+"-"+SC.localToday()+".json");msg($("#bmsg"),"Yedek indirildi ("+vinfo(b.villa).name+", "+Object.keys(b.months).length+" ay).","ok");return true}
   catch(e){msg($("#bmsg"),"Yedek alınamadı; işlem yapılmadı.","err");return false}
+  finally{busy(-1)}
 }
 function validateBackup(b){
   const errs=[];
   if(!b||b.kind!=="seaside-backup"||b.version!==1)return["Dosya geçerli bir Seaside yedeği değil."];
-  if(b.villa!==VILLA)errs.push("Yedek başka bir villa için.");
+  if(b.villa!==VILLA){const o=vinfo(b.villa);errs.push("Bu yedek "+(o?o.name:"başka/bilinmeyen bir villa")+" için; şu an "+vname()+" seçili. Yedek yalnızca kendi villasına geri yüklenir.")}
   if(b.pricing){errs.push.apply(errs,SC.validateRules(Object.assign(emptyRules(),b.pricing)))}
   const ms=b.months||{};
   Object.keys(ms).forEach(ym=>{
@@ -371,35 +403,91 @@ async function previewRestore(file){
   const errs=validateBackup(b);
   if(errs.length){msg($("#rpv"),"Geri yükleme yapılmaz. Sorunlar:\n"+errs.join("\n"),"err");$("#rpv").style.whiteSpace="pre-line";return}
   restoreData=b;const mk=Object.keys(b.months||{}).sort();
-  msg($("#rpv"),"Yedek tarihi: "+(b.created||"?")+"\nAy sayısı: "+mk.length+(mk.length?" ("+mk[0]+" – "+mk[mk.length-1]+")":"")+"\nFiyat kuralları: "+(b.pricing?"var":"yok")+" · Ayarlar: "+(Object.keys(b.settings||{}).length?"var":"yok")+"\nGeri yüklemeden önce mevcut verinin yedeği otomatik indirilir. Yedekte olmayan aylar silinmez; yedekteki aylar üzerine yazılır.","info");
+  msg($("#rpv"),"Villa: "+vname()+"\nYedek tarihi: "+(b.created||"?")+"\nAy sayısı: "+mk.length+(mk.length?" ("+mk[0]+" – "+mk[mk.length-1]+")":"")+"\nFiyat kuralları: "+(b.pricing?"var":"yok")+" · Ayarlar: "+(Object.keys(b.settings||{}).length?"var":"yok")+"\nGeri yüklemeden önce mevcut verinin yedeği otomatik indirilir. Yedekte olmayan aylar silinmez; yedekteki aylar üzerine yazılır.","info");
   $("#rpv").style.whiteSpace="pre-line";show($("#rdo"),true);
 }
 async function doRestore(){
   if(!restoreData)return;
   if(dirtyMonths().length){msg($("#bmsg"),"Önce takvimdeki kaydedilmemiş değişiklikleri kaydedin veya vazgeçin.","err");return}
-  if(!confirm("Yedekteki veriler mevcut verinin üzerine yazılacak. Devam edilsin mi?"))return;
+  const V=VILLA;
+  if(restoreData.villa!==V){msg($("#bmsg"),"Yedek bu villa için değil; geri yükleme yapılmadı.","err");return}
+  if(!confirm(vinfo(V).name+": yedekteki veriler mevcut verinin üzerine yazılacak. Devam edilsin mi?"))return;
   if(!await doBackup())return;
+  busy(1);
+  try{
   const b=restoreData;let n=0;
   try{
     const t0=await tok();
-    if(b.pricing){await SC.setDoc("villas/"+VILLA+"/config/pricing",b.pricing,t0)}
-    if(b.settings&&Object.keys(b.settings).length){await SC.setDoc("villas/"+VILLA+"/months/_settings",b.settings,await tok())}
-    for(const ym of Object.keys(b.months||{})){await SC.putMonth(VILLA,ym,(b.months[ym]||{}).days||{},await tok());n++}
+    if(b.pricing){await SC.setDoc("villas/"+V+"/config/pricing",b.pricing,t0)}
+    if(b.settings&&Object.keys(b.settings).length){await SC.setDoc("villas/"+V+"/months/_settings",b.settings,await tok())}
+    for(const ym of Object.keys(b.months||{})){if(V!==VILLA)throw new Error("VILLA");await SC.putMonth(V,ym,(b.months[ym]||{}).days||{},await tok());n++}
     SERVER={};STAGE={};await loadConfig();await paintCal();
-    msg($("#bmsg"),"Geri yüklendi: "+n+" ay.","ok");show($("#rdo"),false);show($("#rpv"),false);restoreData=null;
+    msg($("#bmsg"),vinfo(V).name+": geri yüklendi: "+n+" ay.","ok");show($("#rdo"),false);show($("#rpv"),false);restoreData=null;
   }catch(e){msg($("#bmsg"),"Geri yükleme yarım kaldı ("+n+" ay yazıldı). Az önce inen yedekle tekrar deneyebilirsiniz.","err")}
+  }finally{busy(-1)}
+}
+
+/* ---------- villa selection ---------- */
+function busy(d){BUSY+=d;if(BUSY<0)BUSY=0;const s=$("#villaSel");if(s)s.disabled=BUSY>0}
+function paintVilla(){
+  const v=vinfo(VILLA);
+  $("#vname").textContent=v.name;$("#vpath").textContent="(villas/"+v.id+")";
+  $("#villaSel").value=VILLA;
+  $("#vbar").classList.toggle("vd",VILLA!==VILLAS[0].id);
+  $$(".vnl").forEach(e=>{e.textContent=v.name});
+  document.title="Seaside Collection – Yönetim · "+v.name;
+}
+const normSet=s=>({minNights:s&&s.minNights>0?+s.minNights:null,bookingMonths:s&&s.bookingMonths>0?+s.bookingMonths:null,checkIn:(s&&s.checkIn)||null,checkOut:(s&&s.checkOut)||null,sameDay:!!(s&&s.sameDay===true)});
+function setFormObj(){const n=x=>x===""?null:Number(x);return{minNights:n($("#sm").value),bookingMonths:n($("#sb").value),checkIn:$("#si").value.trim()||null,checkOut:$("#so").value.trim()||null,sameDay:$("#ss").checked}}
+const canonRules=r=>{const row=x=>({label:x.label||"",from:x.from||"",to:x.to||"",price:x.price>0?Number(x.price):null});return{basePrice:r.basePrice>0?Number(r.basePrice):null,weekendPrice:r.weekendPrice>0?Number(r.weekendPrice):null,weekendDays:(r.weekendDays||[]).slice().sort(),seasons:(r.seasons||[]).map(row),specialDays:(r.specialDays||[]).map(row)}};
+function formsDirty(){
+  const out=[];
+  try{if(RULES&&JSON.stringify(canonRules(readRules()))!==JSON.stringify(canonRules(RULES)))out.push("fiyat kuralları")}catch(e){}
+  try{if(JSON.stringify(normSet(setFormObj()))!==JSON.stringify(normSet(SETTINGS)))out.push("ayarlar")}catch(e){}
+  if($("#af").value||$("#at").value||$("#pr").value||$("#rf").value||$("#rt").value)out.push("yarım doldurulmuş alanlar");
+  return out;
+}
+async function switchVilla(id){
+  const sel=$("#villaSel");
+  if(id===VILLA)return;
+  if(!vinfo(id)){sel.value=VILLA;return}
+  if(BUSY>0){sel.value=VILLA;gmsg("Bir işlem sürüyor; bitince villa değiştirin.","err");return}
+  if(dirtyMonths().length){
+    sel.value=VILLA;
+    gmsg(vname()+" takviminde kaydedilmemiş değişiklik var. Önce \"Değişiklikleri kaydet\" veya \"Vazgeç\" ile bitirin, sonra villa değiştirin.","err");return;
+  }
+  const fd=formsDirty();
+  if(fd.length&&!confirm(vname()+" için kaydedilmemiş girişler var ("+fd.join(", ")+"). Villa değiştirilirse bunlar atılır ve hiçbir yere yazılmaz. Devam edilsin mi?")){sel.value=VILLA;return}
+  busy(1);
+  try{
+    EPOCH++;VILLA=id;
+    // eski villanın tüm taslak/önbellek/seçim/geçici durumu temizlenir
+    SERVER={};STAGE={};SEL.clear();restoreData=null;RULES=null;SETTINGS={};
+    $("#rf2").value="";show($("#rpv"),false);show($("#rdo"),false);
+    ["#gmsg","#rmsg","#smsg","#bmsg"].forEach(q=>msg($(q),"",""));
+    ["#af","#at","#pr","#rf","#rt"].forEach(q=>{$(q).value=""});
+    paintVilla();
+    let info=null;
+    try{info=await loadConfig()}catch(e){if(!(e&&e.message==="STALE"))gmsg("Ayarlar okunamadı. Sayfayı yenileyin; değişiklik yapmayın.","err")}
+    await paintCal();
+    if(info&&!info.rules&&!info.settings)gmsg(vname()+" için henüz ayar ve fiyat kuralı kaydı yok; takvim boş görünür. Başka villanın verisi kopyalanmadı.","info");
+  }finally{busy(-1)}
 }
 
 /* ---------- boot ---------- */
 async function loadConfig(){
-  const t=await tok();
-  const r=await SC.getDoc("villas/"+VILLA+"/config/pricing",t);
+  const V=VILLA,ep=EPOCH,t=await tok();
+  const r=await SC.getDoc("villas/"+V+"/config/pricing",t);
+  const st=await SC.getSettings(V,t);
+  if(ep!==EPOCH||V!==VILLA)throw new Error("STALE");
   RULES=Object.assign(emptyRules(),r||{});RULES.seasons=RULES.seasons||[];RULES.specialDays=RULES.specialDays||[];
-  SETTINGS=await SC.getSettings(VILLA,t);
+  SETTINGS=st;
   paintRules();paintSettings();
+  return{rules:!!r,settings:Object.keys(st||{}).length>0};
 }
 async function enter(){
   show($("#login"),false);show($("#app"),true);show($("#who"),true);$("#whoMail").textContent=AUTH.email||"";
+  paintVilla();
   try{await loadConfig()}catch(e){gmsg("Ayarlar okunamadı. Sayfayı yenileyin; değişiklik yapmayın.","err")}
   await paintCal();
 }
@@ -409,6 +497,7 @@ $("#lf").addEventListener("submit",async e=>{
   catch(err){m.textContent=err.message==="NOT_ADMIN"?"Bu hesap yönetici değil. Giriş reddedildi.":authErr(err.message);show(m,true);$("#pw").value=""}
   b.disabled=false;
 });
+$("#villaSel").addEventListener("change",e=>switchVilla(e.target.value));
 $("#logout").addEventListener("click",()=>{if(dirtyMonths().length&&!confirm("Kaydedilmemiş değişiklikler var, çıkılsın mı?"))return;logout()});
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));["cal","rules","set","bak"].forEach(k=>show($("#t-"+k),k===b.dataset.t))});
 $("#pm").addEventListener("click",()=>nav(-1));$("#nm").addEventListener("click",()=>nav(1));

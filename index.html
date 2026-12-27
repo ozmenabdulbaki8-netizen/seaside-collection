@@ -445,7 +445,7 @@ function vDetail(v){
   const book=real?`<aside class="book" aria-labelledby="bk-t"><h3 id="bk-t">${t("bTitle")}</h3>
    <div><div class="note">${t("bFrom")}</div><div class="big">${t("bFromBig")(money(v.price))}</div></div>
    <p class="note">${t("bMin")} ${v.minNights} ${t("night")} · ${t("bDep")} ${money(v.deposit)} TL</p>
-   <form id="rq" novalidate><div id="calbox" class="calbox"></div>
+   <form id="rq" novalidate><div id="calbox" class="calbox" data-villa="${v.id}"></div>
    <p class="note" style="margin-top:8px">${t("bAvail")}</p><div class="fld" style="margin-top:12px"><label for="r-g">${t("bGuests")}</label><select id="r-g">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${S.stay.guests===n?" selected":""}>${n}</option>`).join("")}</select></div>
    <div class="fld" style="margin-top:12px"><label for="r-n">${t("bName")}</label><input id="r-n" type="text" autocomplete="name" value="${S.req.name.replace(/"/g,"&quot;")}"></div>
    <div class="fld" style="margin-top:12px"><label for="r-t">${t("bNote")}</label><textarea id="r-t">${S.req.note.replace(/</g,"&lt;")}</textarea></div>
@@ -493,12 +493,15 @@ function render(){
   calInit();
 }
 /* ---------- availability calendar (reads Firestore over REST, never writes) ---------- */
-const CAL={villa:"seaside-villas",first:null,months:{},settings:{},status:"idle",loadedAt:0,msg:"",busy:false};
+/* Takvim durumu villa kimliğine bağlı: her villanın ay/ayar verisi ve durumu ayrı kovada (CAL.data[villaId]); karışma olmaz. */
+const CAL={villa:null,first:null,data:{},msg:"",busy:false};
+const cd=V=>CAL.data[V]||(CAL.data[V]={months:{},settings:{},status:"idle",loadedAt:0});
+const calVilla=V=>VILLAS.find(x=>x.id===V)||VILLAS[0];
 const MON={tr:["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const WD={tr:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
 const calCols=()=>(window.matchMedia&&matchMedia("(min-width:720px) and (max-width:959px)").matches)?2:1;
-const calMin=()=>+CAL.settings.minNights>0?+CAL.settings.minNights:VILLAS[0].minNights;
-const calSame=()=>CAL.settings.sameDay===true;
+const calMin=(V=CAL.villa)=>+cd(V).settings.minNights>0?+cd(V).settings.minNights:calVilla(V).minNights;
+const calSame=(V=CAL.villa)=>cd(V).settings.sameDay===true;
 /* 2027 public holidays (source: Diyanet 2027 resmi tatil listesi). Display only: no effect on prices, availability, booked days or rules. */
 const HOL={
  "2027-05-01":[{tr:"Emek ve Dayanışma Günü",en:"Labour and Solidarity Day"}],
@@ -513,40 +516,46 @@ const HOL={
  "2027-10-29":[{tr:"Cumhuriyet Bayramı",en:"Republic Day"}]
 };
 const holTxt=d=>(HOL[d]||[]).map(x=>x[S.lang]).join(" · ");
-function calHorizon(){const n=+CAL.settings.bookingMonths;if(!(n>0))return"";const p=SC.parse(today()),e=SC.addMonths(p.y,p.m,n);return SC.ymdOf(e.y,e.m,Math.min(p.d,SC.dim(e.y,e.m)))}
-function calInfo(d){const p=SC.parse(d),mo=CAL.months[SC.ymOf(p.y,p.m)],x=mo&&mo.days&&mo.days[SC.pad(p.d)];return x||null}
-function calNight(d){if(d<today())return false;const h=calHorizon();if(h&&d>h)return false;const i=calInfo(d);return !!(i&&i.p>0&&!i.b)}
-function calInOk(d){if(!calNight(d))return false;if(!calSame()){const pi=calInfo(SC.addDays(d,-1));if(pi&&pi.b)return false}return true}
-function calOutOk(a,d){const n=SC.diffDays(a,d);if(n<calMin())return false;for(let k=0;k<n;k++)if(!calNight(SC.addDays(a,k)))return false;if(!calSame()){const i=calInfo(d);if(i&&i.b)return false}return true}
-function calTotal(a,b){let s=0;const n=SC.diffDays(a,b);for(let k=0;k<n;k++)s+=calInfo(SC.addDays(a,k)).p;return s}
+function calHorizon(V=CAL.villa){const n=+cd(V).settings.bookingMonths;if(!(n>0))return"";const p=SC.parse(today()),e=SC.addMonths(p.y,p.m,n);return SC.ymdOf(e.y,e.m,Math.min(p.d,SC.dim(e.y,e.m)))}
+function calInfo(d,V=CAL.villa){const p=SC.parse(d),mo=cd(V).months[SC.ymOf(p.y,p.m)],x=mo&&mo.days&&mo.days[SC.pad(p.d)];return x||null}
+function calNight(d,V=CAL.villa){if(d<today())return false;const h=calHorizon(V);if(h&&d>h)return false;const i=calInfo(d,V);return !!(i&&i.p>0&&!i.b)}
+function calInOk(d,V=CAL.villa){if(!calNight(d,V))return false;if(!calSame(V)){const pi=calInfo(SC.addDays(d,-1),V);if(pi&&pi.b)return false}return true}
+function calOutOk(a,d,V=CAL.villa){const n=SC.diffDays(a,d);if(n<calMin(V))return false;for(let k=0;k<n;k++)if(!calNight(SC.addDays(a,k),V))return false;if(!calSame(V)){const i=calInfo(d,V);if(i&&i.b)return false}return true}
+function calTotal(a,b,V=CAL.villa){let s=0;const n=SC.diffDays(a,b);for(let k=0;k<n;k++)s+=calInfo(SC.addDays(a,k),V).p;return s}
 const calFmt=d=>{const p=SC.parse(d);return p.d+" "+MON[S.lang][p.m-1].slice(0,3)+" "+p.y};
 const calShown=()=>{const l=[];for(let i=0;i<calCols()+1;i++){const e=SC.addMonths(CAL.first.y,CAL.first.m,i);l.push(SC.ymOf(e.y,e.m))}return l};
 function calInit(){
   const box=$("#calbox");if(!box)return;
-  if(typeof SC==="undefined"||!window.SEASIDE_FB||!window.SEASIDE_FB.projectId){CAL.status="error";calPaint();return}
+  const V=box.getAttribute("data-villa")||VILLAS[0].id;
+  if(CAL.villa!==V){CAL.villa=V;S.stay.in="";S.stay.out="";CAL.msg=""} /* başka villa sayfası: önceki villanın seçimi taşınmaz */
+  if(typeof SC==="undefined"||!window.SEASIDE_FB||!window.SEASIDE_FB.projectId){cd(V).status="error";calPaint();return}
   if(!CAL.first){const p=SC.parse(today());CAL.first={y:p.y,m:p.m}}
   calPaint();
-  if(CAL.status!=="ok"||Date.now()-CAL.loadedAt>60000)calLoad();
+  if(cd(V).status!=="ok"||Date.now()-cd(V).loadedAt>60000)calLoad();
 }
-let calBusy=false;
+const calBusy={};
 async function calLoad(){
-  if(calBusy||!CAL.first)return;calBusy=true;
+  const V=CAL.villa; /* yanıt geldiğinde hangi villaya ait olduğu burada sabitlenir */
+  if(!V||calBusy[V]||!CAL.first)return;calBusy[V]=true;
+  const D=cd(V);
   try{
     const list=calShown();
-    const res=await Promise.all([SC.getSettings(CAL.villa),...list.map(ym=>SC.getMonth(CAL.villa,ym))]);
-    CAL.settings=res[0];list.forEach((ym,i)=>{CAL.months[ym]=res[i+1]});
-    CAL.status="ok";CAL.loadedAt=Date.now();
-    if(S.stay.in&&!calInOk(S.stay.in)){S.stay.in="";S.stay.out="";CAL.msg="calGone"}
-    else if(S.stay.in&&S.stay.out&&!calOutOk(S.stay.in,S.stay.out)){S.stay.out="";CAL.msg="calGone"}
+    const res=await Promise.all([SC.getSettings(V),...list.map(ym=>SC.getMonth(V,ym))]);
+    D.settings=res[0];list.forEach((ym,i)=>{D.months[ym]=res[i+1]}); /* yalnızca istenen villanın kovasına yazılır */
+    D.status="ok";D.loadedAt=Date.now();
+    if(V===CAL.villa){
+      if(S.stay.in&&!calInOk(S.stay.in,V)){S.stay.in="";S.stay.out="";CAL.msg="calGone"}
+      else if(S.stay.in&&S.stay.out&&!calOutOk(S.stay.in,S.stay.out,V)){S.stay.out="";CAL.msg="calGone"}
+    }
   }catch(e){
-    if(CAL.status!=="ok"||Date.now()-CAL.loadedAt>300000)CAL.status="error";
+    if(D.status!=="ok"||Date.now()-D.loadedAt>300000)D.status="error";
   }
-  calBusy=false;calPaint();
+  calBusy[V]=false;if(V===CAL.villa)calPaint();
 }
 function calNav(dir){
   if(dir==="clear"){S.stay.in="";S.stay.out="";CAL.msg="";calPaint();return}
   const e=SC.addMonths(CAL.first.y,CAL.first.m,dir==="next"?1:-1);CAL.first={y:e.y,m:e.m};CAL.busy=true;calPaint();
-  calBusy=false;calLoad().then(()=>{CAL.busy=false;calPaint()});
+  calBusy[CAL.villa]=false;calLoad().then(()=>{CAL.busy=false;calPaint()});
 }
 function calPick(date){
   CAL.msg="";const a=S.stay.in,b=S.stay.out;
@@ -579,12 +588,12 @@ function calMonth(y,m){
 function calPaint(){
   const box=$("#calbox");if(!box)return;
   const a=S.stay.in,b=S.stay.out;
-  if(CAL.status==="error"){
+  if(cd(CAL.villa).status==="error"){
     box.innerHTML=`<div class="banner" style="margin:0 0 12px">${t("calErr")}</div><div class="two"><div class="fld"><label for="r-in">${t("bIn")}</label><input id="r-in" type="date" min="${today()}" value="${a}"></div><div class="fld"><label for="r-out">${t("bOut")}</label><input id="r-out" type="date" min="${today()}" value="${b}"></div></div>`;
     return;
   }
   const hid=`<input type="hidden" id="r-in" value="${a}"><input type="hidden" id="r-out" value="${b}">`;
-  if(CAL.status!=="ok"){box.innerHTML=`<p class="note">${t("calLoading")}</p>`+hid;return}
+  if(cd(CAL.villa).status!=="ok"){box.innerHTML=`<p class="note">${t("calLoading")}</p>`+hid;return}
   const cols=calCols(),cur=SC.parse(today());
   let months="";for(let i=0;i<cols;i++){const e=SC.addMonths(CAL.first.y,CAL.first.m,i);months+=calMonth(e.y,e.m)}
   const idx=CAL.first.y*12+CAL.first.m,curIdx=cur.y*12+cur.m;
@@ -606,9 +615,9 @@ function calPaint(){
   <div class="cal-ms${CAL.busy?" busy":""}" style="grid-template-columns:repeat(${cols},1fr)">${months}</div>
   <div class="cal-leg"><span><i class="lg ok"></i>${t("calLegAvail")}</span><span><i class="lg blk"></i>${t("calLegBlk")}</span><span><i class="lg np"></i>${t("calLegNp")}</span><span><i class="lg hol"></i>${t("calLegHol")}</span></div>${holList}${sum}${clear}${hid}`;
 }
-setInterval(()=>{if(!document.hidden&&$("#calbox")&&CAL.first)calLoad()},120000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&Date.now()-CAL.loadedAt>60000)calLoad()});
-window.addEventListener("resize",()=>{if($("#calbox")&&CAL.status==="ok")calPaint()});
+setInterval(()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&CAL.villa)calLoad()},120000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&CAL.villa&&Date.now()-cd(CAL.villa).loadedAt>60000)calLoad()});
+window.addEventListener("resize",()=>{if($("#calbox")&&CAL.villa&&cd(CAL.villa).status==="ok")calPaint()});
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
@@ -631,16 +640,16 @@ document.addEventListener("change",e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault();
   if(e.target.id==="rq"){
-    const v=VILLAS[0],a=$("#r-in").value,b=$("#r-out").value,g=$("#r-g").value,n=$("#r-n").value.trim(),note=$("#r-t").value.trim(),err=$("#r-e");
+    const v=calVilla(CAL.villa),a=$("#r-in").value,b=$("#r-out").value,g=$("#r-g").value,n=$("#r-n").value.trim(),note=$("#r-t").value.trim(),err=$("#r-e");
     S.stay={in:a,out:b,guests:+g};S.req={name:n,note:note};
     err.style.color="";if(!a||!b){err.textContent=t("eDates");return}
     if(b<=a){err.textContent=t("eOrder");return}
     const nn=nights(a,b);
-    const minN=CAL.status==="ok"?calMin():v.minNights;
+    const calOk=cd(CAL.villa).status==="ok",minN=calOk?calMin():v.minNights;
     if(nn<minN){err.textContent=t("eMin")(minN);return}
     if(!n){err.textContent=t("eName");return}
     let tot=null;
-    if(CAL.status==="ok"){if(!(calInOk(a)&&calOutOk(a,b))){err.textContent=t("calRange");return}tot=calTotal(a,b)}
+    if(calOk){if(!(calInOk(a)&&calOutOk(a,b))){err.textContent=t("calRange");return}tot=calTotal(a,b)}
     err.style.color="";err.textContent="";
     const msg=T[S.lang].waReq(nm(v),a,b,nn,g,n,note,tot),url=waLink(msg);
     err.style.color="#0d3b44";

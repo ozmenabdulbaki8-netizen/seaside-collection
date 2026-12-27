@@ -176,6 +176,7 @@ p{margin:0}
 .cal-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--sand);border-radius:14px;padding:12px 14px}
 .cal-sum small{display:block;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .cal-sum strong{font-weight:600}.cal-sum .tot{font:600 20px/1.2 var(--f-display)}
+.cal-alt{margin-top:12px;background:#e6f2f0;border-radius:14px;padding:12px 14px;display:grid;gap:10px;justify-items:start}.cal-alt p{margin:0;font-size:14px;line-height:1.45}
 .linkbtn{justify-self:start;background:none;border:0;color:var(--sea);text-decoration:underline;font:500 14px/1 var(--f-body);cursor:pointer;padding:4px 0}
 
 .vid{border-radius:var(--r);overflow:hidden;background:#000;max-width:340px}
@@ -235,14 +236,14 @@ tr:{
  h1:"Denizin yanında, <em>size ait</em> bir villa.",
  sub:"Çalış Plajı'nda özel havuzlu, denize yürüyerek 5 dakika mesafede villalar. Sorularınızı WhatsApp'tan doğrudan iletin.",
  videoCap:"Seaside Villas, Çalış Plajı",
- sArea:"Bölge",sIn:"Giriş",sOut:"Çıkış",sGuests:"Kişi",vBtn:"Detaylar ve tarih seçimi",nVilla:"Villamız",allAreas:"Tüm bölgeler",
+ sArea:"Bölge",sIn:"Giriş",sOut:"Çıkış",sGuests:"Kişi",vBtn:"Detaylar ve tarih seçimi",nVilla:"Villalarımız",allAreas:"Tüm bölgeler",
  sNote:"Tarih seçimi bilgi amaçlıdır. Müsaitlik, talebinize verdiğimiz yanıtla teyit edilir; talep aşamasında tarihler tutulmaz.",
  photoNote:"Fotoğraflar tanıtım videosundan alınmış karelerdir; profesyonel çekimle güncellenecek.",bAvail:"Müsaitlik teyit edilmeden tarihler kesin değildir.",aboutT:"Bizi tanıyın",aboutD:"Seaside Collection, Fethiye'deki villasını doğrudan kiraya veren bir işletmedir. Şu an yayında tek villa var. Talebinize WhatsApp üzerinden döner, müsaitliği teyit ederiz. Sitede yorum, puan veya doğrulama rozeti göstermiyoruz; yalnızca gerçek bilgileri paylaşıyoruz.",prevT:"Gönderilecek mesaj",prevGo:"WhatsApp'ta aç ve gönder",whyT:"Neden Seaside Collection?",whyS:"Tatilin ihtiyaç duyduğu her şey, denize kısa bir yürüyüş mesafesinde.",
  v1t:"Denize beş dakika",v1d:"Çalış Plajı yürüyerek 5 dakika. Market 5, şehir merkezi 10 dakika araç mesafesinde.",
  v2t:"Size ait havuz",v2d:"Müstakil villa, özel havuz, bahçe oturma alanı ve barbekü.",
  v3t:"Doğa manzarası, her odada klima",v3d:"Doğa manzaralı villa. Her odada klima, ayrıca Wi-Fi ve özel otopark.",
  v4t:"Doğrudan iletişim",v4d:"Tarih ve sorularınızı WhatsApp'tan doğrudan iletirsiniz. Yanıtı biz veririz.",
- featT:"Villamız",featS:"Tarihleri seçin, fiyatı görün ve talebinizi WhatsApp'tan iletin.",all:"Tüm villalar",
+ featT:"Villalarımız",featS:"Tarihleri seçin, fiyatı görün ve talebinizi WhatsApp'tan iletin.",all:"Tüm villalar",
  tourT:"Villayı keşfedin",tourS:"Havuz, oturma alanı ve yatak odalarından kareler.",allPhotos:"Tüm fotoğraflar",
  howT:"Nasıl rezervasyon yapılır?",
  h1t:"Talep gönderin",h1d:"Tarih ve kişi sayısını seçip WhatsApp'tan bize iletin.",
@@ -260,6 +261,7 @@ tr:{
  demoChip:"ÖRNEK – gerçek ilan değil",demoNote:"Bu bir örnek ilan taslağıdır. Bilgiler gösterim amaçlıdır; gerçek bir villa değildir.",
  noPrice:"Fiyat eklenecek",from:"Gecelik",fromSfx:"TL'den",night:"gece",persons:"kişi",
  crumbHome:"Ana sayfa",
+altThere:(v,o,a,b)=>`${a} – ${b} tarihleri ${v} için müsait değil; ${o} bu tarihlerde müsait.`,altBtn:o=>`${o} sayfasına geç`,
  bTitle:"Rezervasyon talebi",calLoading:"Müsaitlik takvimi yükleniyor…",calErr:"Müsaitlik takvimi şu an yüklenemedi. Tarihleri seçip talebi gönderin; müsaitlik ve fiyat WhatsApp üzerinden teyit edilir.",calPrev:"Önceki ay",calNext:"Sonraki ay",calClear:"Tarihleri temizle",calPickIn:"Giriş tarihini seçin.",calPickOut:n=>"Çıkış tarihini seçin (en az "+n+" gece).",calIn:"Giriş",calOut:"Çıkış",calNights:"gece",calTotal:"Tahmini toplam",calTotalNote:"Gecelik fiyatların toplamıdır; depozito hariçtir. Bilgi amaçlıdır, müsaitlik WhatsApp üzerinden teyit edilir.",calRange:"Seçtiğiniz aralıkta dolu veya fiyatı girilmemiş bir gece var.",calMinMsg:n=>"Minimum konaklama "+n+" gecedir.",calGone:"Seçtiğiniz tarihler artık müsait değil, lütfen yeniden seçin.",calLegAvail:"Müsait (gecelik fiyat, TL)",calLegBlk:"Dolu",calLegNp:"Fiyat için WhatsApp'tan sorun",calLegHol:"Resmî tatil / özel gün",bFrom:"Gecelik fiyatlar",bFromBig:n=>n+" TL'den",priceLine:(n,m,mn)=>`Gecelik <strong>${n} TL'den</strong> başlayan fiyatlar (sezona ve tarihe göre değişir) · ${m} ${mn} gece`,bMin:"Minimum konaklama:",bDep:"Depozito:",
  bDepD:"Kurallara uyulması ve hasar bulunmaması halinde çıkışta iade edilir.",
  bIn:"Giriş",bOut:"Çıkış",bGuests:"Kişi sayısı",bName:"Adınız",bNote:"Notunuz (isteğe bağlı)",
@@ -284,14 +286,14 @@ en:{
  h1:"A villa by the sea, <em>entirely yours.</em>",
  sub:"Villas with private pools, a 5-minute walk from the sea on Çalış Beach. Ask us anything directly on WhatsApp.",
  videoCap:"Seaside Villas, Çalış Beach",
- sArea:"Area",sIn:"Check-in",sOut:"Check-out",sGuests:"Guests",vBtn:"Details and dates",nVilla:"Our villa",allAreas:"All areas",
+ sArea:"Area",sIn:"Check-in",sOut:"Check-out",sGuests:"Guests",vBtn:"Details and dates",nVilla:"Our villas",allAreas:"All areas",
  sNote:"Dates are for reference. We confirm availability in our reply; dates are not held while you are only enquiring.",
  photoNote:"Photos are frames taken from the walkthrough video and will be replaced with professional shots.",bAvail:"Dates are not final until availability is confirmed.",aboutT:"Who we are",aboutD:"Seaside Collection rents out its villa in Fethiye directly. One villa is live right now. We answer your request on WhatsApp and confirm availability. The site shows no reviews, ratings or verification badges; we only share real information.",prevT:"Message to be sent",prevGo:"Open in WhatsApp and send",whyT:"Why Seaside Collection?",whyS:"Everything a holiday needs, a short walk from the sea.",
  v1t:"Five minutes to the sea",v1d:"Çalış Beach is a 5-minute walk. Market 5 minutes and the city centre 10 minutes by car.",
  v2t:"A pool of your own",v2d:"Detached villa with a private pool, garden seating area and barbecue.",
  v3t:"Nature views, A/C in every room",v3d:"A villa with nature views. Air conditioning in every room, plus Wi-Fi and private parking.",
  v4t:"Direct contact",v4d:"Send your dates and questions straight to us on WhatsApp. We answer you ourselves.",
- featT:"Our villa",featS:"Pick your dates, see the price and send your request on WhatsApp.",all:"All villas",
+ featT:"Our villas",featS:"Pick your dates, see the price and send your request on WhatsApp.",all:"All villas",
  tourT:"Take a look inside",tourS:"Frames of the pool, living area and bedrooms.",allPhotos:"All photos",
  howT:"How booking works",
  h1t:"Send a request",h1d:"Pick your dates and guests and send them to us on WhatsApp.",
@@ -309,6 +311,7 @@ en:{
  demoChip:"SAMPLE – not a real listing",demoNote:"This is a sample listing draft. Details are for demonstration and it is not a real villa.",
  noPrice:"Price to be added",from:"From",fromSfx:"TL / night",night:"nights",persons:"guests",
  crumbHome:"Home",
+altThere:(v,o,a,b)=>`${a} – ${b} is not available for ${v}; ${o} is available on these dates.`,altBtn:o=>`Go to ${o}`,
  bTitle:"Booking request",calLoading:"Loading availability calendar…",calErr:"The availability calendar could not be loaded right now. Choose your dates and send the request; availability and price are confirmed over WhatsApp.",calPrev:"Previous month",calNext:"Next month",calClear:"Clear dates",calPickIn:"Choose your check-in date.",calPickOut:n=>"Choose your check-out date (at least "+n+" nights).",calIn:"Check-in",calOut:"Check-out",calNights:"nights",calTotal:"Estimated total",calTotalNote:"Sum of the nightly prices, deposit not included. For information only; availability is confirmed over WhatsApp.",calRange:"There is a booked night or a night without a price in the chosen range.",calMinMsg:n=>"Minimum stay is "+n+" nights.",calGone:"Your chosen dates are no longer available, please choose again.",calLegAvail:"Available (price per night, TL)",calLegBlk:"Booked",calLegNp:"Ask for the price on WhatsApp",calLegHol:"Public holiday / special day",bFrom:"Nightly prices from",bFromBig:n=>n+" TL",priceLine:(n,m,mn)=>`Nightly prices from <strong>${n} TL</strong> (vary by season and date) · ${m} ${mn} nights`,bMin:"Minimum stay:",bDep:"Deposit:",
  bDepD:"Refunded at check-out if the house rules were followed and nothing is damaged.",
  bIn:"Check-in",bOut:"Check-out",bGuests:"Guests",bName:"Your name",bNote:"Your note (optional)",
@@ -367,7 +370,7 @@ const IMG=[
  ["v10","Çalış kıyısı ve çevre","Çalış coast and surroundings"]
 ].map(([f,tr,en])=>({src:f+".jpg",tr,en}));
 const ALL_VILLAS=[
- {id:"seaside-villas",real:true,name:"Seaside Villas",area:"calis",
+ {id:"seaside-villas",real:true,name:"Seaside Villas · E Blok",area:"calis",
   loc:{tr:"Kargı, Çalış Plajı · Fethiye, Muğla",en:"Kargı, Çalış Beach · Fethiye, Muğla"},
   guests:6,beds:{tr:"2 çift + 2 tek kişilik yatak",en:"2 double + 2 single beds"},price:7500,minNights:3,deposit:5000,
   feats:["pool","jacuzzi","pets","parking","bbq","seawalk","ac","wifi","view","baths","wc","tv"],
@@ -380,6 +383,8 @@ const ALL_VILLAS=[
  {id:"ornek-calis",real:false,hidden:true,name:{tr:"Örnek Villa C",en:"Sample Villa C"},area:"calis",loc:{tr:"Çalış Plajı, Fethiye",en:"Çalış Beach, Fethiye"},guests:10,price:null,feats:["pool","pets","parking","bbq","seawalk","ac","wifi"],hue:[172,48],
   about:{tr:"Bu bir yer tutucudur. Gerçek villa eklendiğinde bu alan villa açıklamasıyla değişecek.",en:"This is a placeholder. It will be replaced with a real villa description."}}
 ];
+/* D Blok: E Blok ile aynı özellik/kapasite/fotoğraf; yalnızca kimlik ve ad farklı. Takvim ve fiyat verisi kendi Firebase kimliğinden (d-blok) okunur. */
+ALL_VILLAS.splice(1,0,Object.assign({},ALL_VILLAS[0],{id:"d-blok",name:"Seaside Villas · D Blok"}));
 /* örnek ilanlar gizli (hidden:true); silinmedi, hidden kaldırılınca yeniden görünür */
 const VILLAS=ALL_VILLAS.filter(v=>!v.hidden);
 Object.keys(AREAS).forEach(k=>{if(!VILLAS.some(v=>v.area===k))delete AREAS[k]});
@@ -416,7 +421,6 @@ function reviewsBlock(vid){
   return `<div class="cards">${list.map(r=>`<div class="val"><strong>${"★".repeat(r.rating)}</strong><p>${r.text[S.lang]}</p><small>${r.name}</small></div>`).join("")}</div>`;
 }
 function vHome(){
-  const fv=VILLAS[0];
   return `<section class="hero"><div class="wrap grid">
    <div class="hero-copy"><span class="eyebrow">${t("eyebrow")}</span><h1>${t("h1")}</h1><p class="sub">${t("sub")}</p>
    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-wa" href="${waLink(t("waHi"))}" target="_blank" rel="noopener">${t("nWa")}</a></div></div>
@@ -424,9 +428,8 @@ function vHome(){
   </div></section>
   <section class="sec"><div class="wrap"><div class="head"><span class="eyebrow">Seaside</span><h2>${t("whyT")}</h2><p class="note">${t("whyS")}</p></div>
    <div class="vals">${[["seawalk","v1"],["pool","v2"],["quiet","v3"],["chat","v4"]].map(([i,k])=>`<div class="val">${ic(i)}<h3>${t(k+"t")}</h3><p>${t(k+"d")}</p></div>`).join("")}</div></div></section>
-  <section class="sec alt"><div class="wrap"><div class="head"><span class="eyebrow">${t("featT")}</span><h2>${nm(fv)}</h2><p class="note">${t("featS")}</p></div>
-   <div class="cards" style="max-width:420px">${card(fv)}</div>
-   <p style="margin-top:22px"><a class="btn btn-sun" href="#villa-${fv.id}">${t("vBtn")}</a></p></div></section>
+  <section class="sec alt" id="sec-villas"><div class="wrap"><div class="head"><span class="eyebrow">${t("featT")}</span><h2>${t("featT")}</h2><p class="note">${t("featS")}</p></div>
+   <div class="cards">${VILLAS.filter(v=>v.real).map(card).join("")}</div></div></section>
   <section class="sec"><div class="wrap"><div class="head"><span class="eyebrow">${t("tourT")}</span><h2>${t("tourT")}</h2><p class="note">${t("tourS")}</p></div>${mosaic()}<p class="note" style="margin-top:12px">${t("photoNote")}</p></div></section>
   <section class="sec alt"><div class="wrap"><div class="head"><h2>${t("howT")}</h2></div>
    <div class="steps">${[1,2,3].map(n=>`<div class="step"><b>${n}</b><h3>${t("h"+n+"t")}</h3><p>${t("h"+n+"d")}</p></div>`).join("")}</div><p class="note" style="margin-top:22px">${t("howNote")}</p></div></section>
@@ -473,10 +476,10 @@ function vOwners(){
 function vNF(){return `<section class="sec"><div class="wrap"><div class="head"><h1>${t("notFoundT")}</h1><p>${t("notFoundD")}</p></div><a class="btn btn-ink" href="#home">${t("crumbHome")}</a></div></section>`}
 
 /* ---------- shell ---------- */
-function route(){let h=location.hash.replace(/^#/,"");if(h==="villas"){h="villa-"+VILLAS[0].id;try{history.replaceState(null,"","#"+h)}catch(e){}}return h||"home"}
+function route(){const h=location.hash.replace(/^#/,"");return h||"home"}
 function render(){
   const r=route();let html,title=T[S.lang].title.home,view="home";
-  if(r==="home"){html=vHome();}
+  if(r==="home"||r==="villas"){html=vHome();if(r==="villas")view="villas"}
   else if(r==="owners"){html=vOwners();title=T[S.lang].title.owners;view="owners"}
   else if(r.startsWith("villa-")){const v=VILLAS.find(x=>"villa-"+x.id===r);if(v){html=vDetail(v);title=nm(v)+" – Seaside Collection";view="villas"}else{html=vNF();view="nf"}}
   else{html=vNF();view="nf"}
@@ -484,24 +487,25 @@ function render(){
   document.documentElement.lang=S.lang;
   document.title=title;
   const md=$('meta[name="description"]');if(md)md.setAttribute("content",t("desc"));
-  $("#nav").innerHTML=`<a class="hide-s" href="#home"${view==="home"?' aria-current="page"':""}>${t("nHome")}</a><a href="#villa-${VILLAS[0].id}"${view==="villas"?' aria-current="page"':""}>${t("nVilla")}</a><a class="hide-m" href="#owners"${view==="owners"?' aria-current="page"':""}>${t("nOwners")}</a>`;
+  $("#nav").innerHTML=`<a class="hide-s" href="#home"${view==="home"?' aria-current="page"':""}>${t("nHome")}</a><a href="#villas"${view==="villas"?' aria-current="page"':""}>${t("nVilla")}</a><a class="hide-m" href="#owners"${view==="owners"?' aria-current="page"':""}>${t("nOwners")}</a>`;
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===S.lang)));
   $("#waf").href=waLink(t("waHi"));$("#waf span").textContent=t("nWa");
-  $("#foot").innerHTML=`<div class="wrap"><div class="cols"><div><h3>Seaside Collection</h3><p>${t("fAddr")}</p></div><div><h3>${t("fContact")}</h3><p>WhatsApp: <a href="${waLink(t("waHi"))}" target="_blank" rel="noopener">+90 501 051 87 63</a></p><p>${t("fIg")}: <a href="https://www.instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></p></div><div><h3>${t("nVilla")}</h3><p><a href="#villa-${VILLAS[0].id}">${nm(VILLAS[0])}</a></p><p><a href="#owners">${t("nOwners")}</a></p></div></div><p class="legal">© 2026 Seaside Collection · ${t("fLegal")}</p></div>`;
+  $("#foot").innerHTML=`<div class="wrap"><div class="cols"><div><h3>Seaside Collection</h3><p>${t("fAddr")}</p></div><div><h3>${t("fContact")}</h3><p>WhatsApp: <a href="${waLink(t("waHi"))}" target="_blank" rel="noopener">+90 501 051 87 63</a></p><p>${t("fIg")}: <a href="https://www.instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></p></div><div><h3>${t("nVilla")}</h3>${VILLAS.filter(v=>v.real).map(v=>`<p><a href="#villa-${v.id}">${nm(v)}</a></p>`).join("")}<p><a href="#owners">${t("nOwners")}</a></p></div></div><p class="legal">© 2026 Seaside Collection · ${t("fLegal")}</p></div>`;
   if(lastView!==r){window.scrollTo(0,0);lastView=r}
+  if(r==="villas"){const sv=$("#sec-villas");if(sv&&sv.scrollIntoView)sv.scrollIntoView()}
   const vid=$(".hero-video video");if(vid){vid.muted=true;const p=vid.play();if(p&&p.catch)p.catch(()=>{})}
   calInit();
 }
 /* ---------- availability calendar (reads Firestore over REST, never writes) ---------- */
 /* Takvim durumu villa kimliğine bağlı: her villanın ay/ayar verisi ve durumu ayrı kovada (CAL.data[villaId]); karışma olmaz. */
-const CAL={villa:null,first:null,data:{},msg:"",busy:false};
-const cd=V=>CAL.data[V]||(CAL.data[V]={months:{},settings:{},status:"idle",loadedAt:0});
+const CAL={villa:null,first:null,data:{},msg:"",busy:false,attempt:null,alt:null,carry:null};
+const calData=V=>CAL.data[V]||(CAL.data[V]={months:{},settings:{},status:"idle",loadedAt:0});
 const calVilla=V=>VILLAS.find(x=>x.id===V)||VILLAS[0];
 const MON={tr:["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 const WD={tr:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
 const calCols=()=>(window.matchMedia&&matchMedia("(min-width:720px) and (max-width:959px)").matches)?2:1;
-const calMin=(V=CAL.villa)=>+cd(V).settings.minNights>0?+cd(V).settings.minNights:calVilla(V).minNights;
-const calSame=(V=CAL.villa)=>cd(V).settings.sameDay===true;
+const calMin=(V=CAL.villa)=>+calData(V).settings.minNights>0?+calData(V).settings.minNights:calVilla(V).minNights;
+const calSame=(V=CAL.villa)=>calData(V).settings.sameDay===true;
 /* 2027 public holidays (source: Diyanet 2027 resmi tatil listesi). Display only: no effect on prices, availability, booked days or rules. */
 const HOL={
  "2027-05-01":[{tr:"Emek ve Dayanışma Günü",en:"Labour and Solidarity Day"}],
@@ -516,30 +520,63 @@ const HOL={
  "2027-10-29":[{tr:"Cumhuriyet Bayramı",en:"Republic Day"}]
 };
 const holTxt=d=>(HOL[d]||[]).map(x=>x[S.lang]).join(" · ");
-function calHorizon(V=CAL.villa){const n=+cd(V).settings.bookingMonths;if(!(n>0))return"";const p=SC.parse(today()),e=SC.addMonths(p.y,p.m,n);return SC.ymdOf(e.y,e.m,Math.min(p.d,SC.dim(e.y,e.m)))}
-function calInfo(d,V=CAL.villa){const p=SC.parse(d),mo=cd(V).months[SC.ymOf(p.y,p.m)],x=mo&&mo.days&&mo.days[SC.pad(p.d)];return x||null}
+function calHorizon(V=CAL.villa){const n=+calData(V).settings.bookingMonths;if(!(n>0))return"";const p=SC.parse(today()),e=SC.addMonths(p.y,p.m,n);return SC.ymdOf(e.y,e.m,Math.min(p.d,SC.dim(e.y,e.m)))}
+function calInfo(d,V=CAL.villa){const p=SC.parse(d),mo=calData(V).months[SC.ymOf(p.y,p.m)],x=mo&&mo.days&&mo.days[SC.pad(p.d)];return x||null}
 function calNight(d,V=CAL.villa){if(d<today())return false;const h=calHorizon(V);if(h&&d>h)return false;const i=calInfo(d,V);return !!(i&&i.p>0&&!i.b)}
 function calInOk(d,V=CAL.villa){if(!calNight(d,V))return false;if(!calSame(V)){const pi=calInfo(SC.addDays(d,-1),V);if(pi&&pi.b)return false}return true}
 function calOutOk(a,d,V=CAL.villa){const n=SC.diffDays(a,d);if(n<calMin(V))return false;for(let k=0;k<n;k++)if(!calNight(SC.addDays(a,k),V))return false;if(!calSame(V)){const i=calInfo(d,V);if(i&&i.b)return false}return true}
 function calTotal(a,b,V=CAL.villa){let s=0;const n=SC.diffDays(a,b);for(let k=0;k<n;k++)s+=calInfo(SC.addDays(a,k),V).p;return s}
+/* ---- diğer villa önerisi: yalnızca aralığın TAMAMI diğer villada uygunsa; otomatik geçiş yok ---- */
+const calOther=()=>VILLAS.find(x=>x.real&&x.id!==CAL.villa)||null;
+function calMonthsBetween(a,b){const l=[],p=SC.parse(a),e=SC.parse(b);let y=p.y,m=p.m;while(y*12+m<=e.y*12+e.m){l.push(SC.ymOf(y,m));m++;if(m>12){m=1;y++}}return l}
+async function calEnsure(V,a,b){ /* yalnızca V'nin kovasına yazar */
+  const D=calData(V),list=calMonthsBetween(a,b);
+  const res=await Promise.all([SC.getSettings(V),...list.map(ym=>SC.getMonth(V,ym))]);
+  D.settings=res[0];list.forEach((ym,i)=>{D.months[ym]=res[i+1]});
+}
+function calAltTarget(){
+  const a=S.stay.in,b=S.stay.out,V=CAL.villa;
+  /* seçili villada aralık uygunsa öneri YOK; yalnızca bu villada reddedilen aralık için diğer villa denenir */
+  if(CAL.attempt&&CAL.attempt.v===V)return{a:CAL.attempt.a,b:CAL.attempt.b,here:false};
+  return null;
+}
+function calAltUpdate(){
+  const V=CAL.villa,O=calOther(),T=V&&calAltTarget();
+  if(!O||!T){CAL.alt=null;return}
+  const key=[V,O.id,T.a,T.b].join("|");
+  if(CAL.alt&&CAL.alt.key===key)return;
+  CAL.alt={key,res:null,id:O.id,a:T.a,b:T.b,here:T.here};
+  calEnsure(O.id,T.a,T.b).then(()=>{
+    if(!CAL.alt||CAL.alt.key!==key)return; /* arada seçim/villa değişti: eski yanıt uygulanmaz */
+    CAL.alt.res=calInOk(T.a,O.id)&&calOutOk(T.a,T.b,O.id);calPaint();
+  }).catch(()=>{if(CAL.alt&&CAL.alt.key===key)CAL.alt.res=false});
+}
+function calGoAlt(id){
+  const A=CAL.alt;if(!A||A.id!==id||A.res!==true)return;
+  S.stay.in=A.a;S.stay.out=A.b;CAL.carry=id;const p=SC.parse(A.a);CAL.first={y:p.y,m:p.m};CAL.msg="";CAL.attempt=null;CAL.alt=null;
+  location.hash="#villa-"+id;
+}
 const calFmt=d=>{const p=SC.parse(d);return p.d+" "+MON[S.lang][p.m-1].slice(0,3)+" "+p.y};
 const calShown=()=>{const l=[];for(let i=0;i<calCols()+1;i++){const e=SC.addMonths(CAL.first.y,CAL.first.m,i);l.push(SC.ymOf(e.y,e.m))}return l};
 function calInit(){
   const box=$("#calbox");if(!box)return;
   const V=box.getAttribute("data-villa")||VILLAS[0].id;
-  if(CAL.villa!==V){CAL.villa=V;S.stay.in="";S.stay.out="";CAL.msg=""} /* başka villa sayfası: önceki villanın seçimi taşınmaz */
-  if(typeof SC==="undefined"||!window.SEASIDE_FB||!window.SEASIDE_FB.projectId){cd(V).status="error";calPaint();return}
+  if(CAL.villa!==V){ /* başka villa sayfası: seçim yalnızca "diğer villa önerisi" ile bilinçli taşınır, aksi halde sıfırlanır */
+    const carry=CAL.carry===V;CAL.carry=null;CAL.villa=V;CAL.attempt=null;CAL.alt=null;CAL.msg="";
+    if(!carry){S.stay.in="";S.stay.out=""}
+  }
+  if(typeof SC==="undefined"||!window.SEASIDE_FB||!window.SEASIDE_FB.projectId){calData(V).status="error";calPaint();return}
   if(!CAL.first){const p=SC.parse(today());CAL.first={y:p.y,m:p.m}}
   calPaint();
-  if(cd(V).status!=="ok"||Date.now()-cd(V).loadedAt>60000)calLoad();
+  if(calData(V).status!=="ok"||Date.now()-calData(V).loadedAt>60000)calLoad();
 }
 const calBusy={};
 async function calLoad(){
   const V=CAL.villa; /* yanıt geldiğinde hangi villaya ait olduğu burada sabitlenir */
   if(!V||calBusy[V]||!CAL.first)return;calBusy[V]=true;
-  const D=cd(V);
+  const D=calData(V);
   try{
-    const list=calShown();
+    const list=[...new Set([...calShown(),...((V===CAL.villa&&S.stay.in&&S.stay.out)?calMonthsBetween(S.stay.in,S.stay.out):[])])];
     const res=await Promise.all([SC.getSettings(V),...list.map(ym=>SC.getMonth(V,ym))]);
     D.settings=res[0];list.forEach((ym,i)=>{D.months[ym]=res[i+1]}); /* yalnızca istenen villanın kovasına yazılır */
     D.status="ok";D.loadedAt=Date.now();
@@ -550,22 +587,25 @@ async function calLoad(){
   }catch(e){
     if(D.status!=="ok"||Date.now()-D.loadedAt>300000)D.status="error";
   }
-  calBusy[V]=false;if(V===CAL.villa)calPaint();
+  calBusy[V]=false;if(V===CAL.villa){calAltUpdate();calPaint()}
 }
 function calNav(dir){
-  if(dir==="clear"){S.stay.in="";S.stay.out="";CAL.msg="";calPaint();return}
+  if(dir==="clear"){S.stay.in="";S.stay.out="";CAL.msg="";CAL.attempt=null;CAL.alt=null;calPaint();return}
   const e=SC.addMonths(CAL.first.y,CAL.first.m,dir==="next"?1:-1);CAL.first={y:e.y,m:e.m};CAL.busy=true;calPaint();
   calBusy[CAL.villa]=false;calLoad().then(()=>{CAL.busy=false;calPaint()});
 }
 function calPick(date){
-  CAL.msg="";const a=S.stay.in,b=S.stay.out;
+  CAL.msg="";CAL.attempt=null;const a=S.stay.in,b=S.stay.out,V=CAL.villa;
   if(!a||b){if(calInOk(date)){S.stay.in=date;S.stay.out=""}}
   else if(date>a){
     if(calOutOk(a,date))S.stay.out=date;
-    else if(calInOk(date)){S.stay.in=date;S.stay.out=""}
-    else CAL.msg=SC.diffDays(a,date)<calMin()?"calMinMsg":"calRange";
+    else{
+      if(SC.diffDays(a,date)>=calMin())CAL.attempt={v:V,a,b:date}; /* bu villada reddedilen aralık: diğer villada uygun mu diye bakılır */
+      if(calInOk(date)){S.stay.in=date;S.stay.out=""}
+      else CAL.msg=SC.diffDays(a,date)<calMin()?"calMinMsg":"calRange";
+    }
   }else if(calInOk(date)){S.stay.in=date;S.stay.out=""}
-  calPaint();
+  calAltUpdate();calPaint();
 }
 function calDay(date,d){
   const i=calInfo(date),a=S.stay.in,b=S.stay.out,past=date<today();
@@ -588,12 +628,12 @@ function calMonth(y,m){
 function calPaint(){
   const box=$("#calbox");if(!box)return;
   const a=S.stay.in,b=S.stay.out;
-  if(cd(CAL.villa).status==="error"){
+  if(calData(CAL.villa).status==="error"){
     box.innerHTML=`<div class="banner" style="margin:0 0 12px">${t("calErr")}</div><div class="two"><div class="fld"><label for="r-in">${t("bIn")}</label><input id="r-in" type="date" min="${today()}" value="${a}"></div><div class="fld"><label for="r-out">${t("bOut")}</label><input id="r-out" type="date" min="${today()}" value="${b}"></div></div>`;
     return;
   }
   const hid=`<input type="hidden" id="r-in" value="${a}"><input type="hidden" id="r-out" value="${b}">`;
-  if(cd(CAL.villa).status!=="ok"){box.innerHTML=`<p class="note">${t("calLoading")}</p>`+hid;return}
+  if(calData(CAL.villa).status!=="ok"){box.innerHTML=`<p class="note">${t("calLoading")}</p>`+hid;return}
   const cols=calCols(),cur=SC.parse(today());
   let months="";for(let i=0;i<cols;i++){const e=SC.addMonths(CAL.first.y,CAL.first.m,i);months+=calMonth(e.y,e.m)}
   const idx=CAL.first.y*12+CAL.first.m,curIdx=cur.y*12+cur.m;
@@ -610,18 +650,20 @@ function calPaint(){
   let holList="";
   {const rows=[];for(let i=0;i<cols;i++){const e=SC.addMonths(CAL.first.y,CAL.first.m,i);for(let d=1;d<=SC.dim(e.y,e.m);d++){const k=SC.ymdOf(e.y,e.m,d);if(HOL[k])rows.push(`<li><b>${d} ${MON[S.lang][e.m-1]}</b> · ${holTxt(k)}</li>`)}}
    if(rows.length)holList=`<ul class="cal-hol">${rows.join("")}</ul>`}
+  let alt="";{const A=CAL.alt;if(A&&A.res===true&&A.key.indexOf(CAL.villa+"|")===0){const O=calVilla(A.id);alt=`<div class="cal-alt" role="status"><p>${T[S.lang].altThere(nm(calVilla(CAL.villa)),nm(O),calFmt(A.a),calFmt(A.b))}</p><button type="button" class="btn btn-line" data-alt="${O.id}">${T[S.lang].altBtn(nm(O))}</button></div>`}}
   const clear=(a||b)?`<button type="button" class="linkbtn" data-cal="clear">${t("calClear")}</button>`:"";
   box.innerHTML=`<div class="cal-h"><button type="button" class="cal-nav" data-cal="prev"${canPrev?"":" disabled"} aria-label="${t("calPrev")}">‹</button><div class="cal-hint${bad?" bad":""}" role="status">${hint}</div><button type="button" class="cal-nav" data-cal="next"${canNext?"":" disabled"} aria-label="${t("calNext")}">›</button></div>
   <div class="cal-ms${CAL.busy?" busy":""}" style="grid-template-columns:repeat(${cols},1fr)">${months}</div>
-  <div class="cal-leg"><span><i class="lg ok"></i>${t("calLegAvail")}</span><span><i class="lg blk"></i>${t("calLegBlk")}</span><span><i class="lg np"></i>${t("calLegNp")}</span><span><i class="lg hol"></i>${t("calLegHol")}</span></div>${holList}${sum}${clear}${hid}`;
+  <div class="cal-leg"><span><i class="lg ok"></i>${t("calLegAvail")}</span><span><i class="lg blk"></i>${t("calLegBlk")}</span><span><i class="lg np"></i>${t("calLegNp")}</span><span><i class="lg hol"></i>${t("calLegHol")}</span></div>${holList}${sum}${alt}${clear}${hid}`;
 }
 setInterval(()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&CAL.villa)calLoad()},120000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&CAL.villa&&Date.now()-cd(CAL.villa).loadedAt>60000)calLoad()});
-window.addEventListener("resize",()=>{if($("#calbox")&&CAL.villa&&cd(CAL.villa).status==="ok")calPaint()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#calbox")&&CAL.first&&CAL.villa&&Date.now()-calData(CAL.villa).loadedAt>60000)calLoad()});
+window.addEventListener("resize",()=>{if($("#calbox")&&CAL.villa&&calData(CAL.villa).status==="ok")calPaint()});
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
   const cd=e.target.closest(".cd");if(cd&&!cd.disabled){calPick(cd.dataset.d);return}
+  const al=e.target.closest("[data-alt]");if(al){calGoAlt(al.dataset.alt);return}
   const cn=e.target.closest("[data-cal]");if(cn&&!cn.disabled){calNav(cn.dataset.cal);return}
   const lb=e.target.closest("[data-lb]");if(lb){openLb(+lb.dataset.lb);return}
   const lg=e.target.closest("[data-lang]");if(lg){S.lang=lg.dataset.lang;save();render();return}
@@ -645,7 +687,7 @@ document.addEventListener("submit",e=>{
     err.style.color="";if(!a||!b){err.textContent=t("eDates");return}
     if(b<=a){err.textContent=t("eOrder");return}
     const nn=nights(a,b);
-    const calOk=cd(CAL.villa).status==="ok",minN=calOk?calMin():v.minNights;
+    const calOk=calData(CAL.villa).status==="ok",minN=calOk?calMin():v.minNights;
     if(nn<minN){err.textContent=t("eMin")(minN);return}
     if(!n){err.textContent=t("eName");return}
     let tot=null;
